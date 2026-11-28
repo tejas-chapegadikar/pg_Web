@@ -52,7 +52,7 @@ export function WaitlistPage({ showLogin = false }: { showLogin?: boolean }) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(readSaved);
-  const [thanks, setThanks] = useState<{ again: boolean } | null>(null);
+  const [thanks, setThanks] = useState<{ again: boolean; place?: number } | null>(null);
   const [already, setAlready] = useState(false);
   const [phoneIndex, setPhoneIndex] = useState(0);
 
@@ -70,7 +70,7 @@ export function WaitlistPage({ showLogin = false }: { showLogin?: boolean }) {
       qc.setQueryData(['waitlist-counts'], latest);
       // Joining again isn't a mistake: a friendly note in place of the form, not the thank-you window
       if (alreadyJoined) setAlready(true);
-      else setThanks({ again: false });
+      else setThanks({ again: false, place: latest.students });
       setSaved({ email: vars.email });
       try {
         localStorage.setItem(SAVED_KEY, JSON.stringify({ email: vars.email }));
@@ -260,7 +260,8 @@ export function WaitlistPage({ showLogin = false }: { showLogin?: boolean }) {
         </p>
       </section>
 
-      {thanks && <ThanksDialog again={thanks.again} onClose={() => setThanks(null)} />}
+      {thanks && !thanks.again && <Confetti />}
+      {thanks && <ThanksDialog again={thanks.again} place={thanks.place} onClose={() => setThanks(null)} />}
     </div>
   );
 }
@@ -458,7 +459,98 @@ function Swirl() {
   );
 }
 
-function ThanksDialog({ again, onClose }: { again: boolean; onClose: () => void }) {
+/**
+ * A one-time burst of confetti for a first sign-up: two cannons fire from the bottom corners
+ * and one from the middle, then the pieces flutter down and fade. Skipped for reduced motion.
+ */
+function Confetti() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx || reducedMotion()) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const resize = () => {
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const colors = [BRAND_BLUE, BRAND_BLUE, '#6E95FF', '#FFC531', '#FF6B6B', '#22C55E', '#111111'];
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const count = W < 640 ? 110 : 180;
+    type Piece = { x: number; y: number; vx: number; vy: number; r: number; spin: number; size: number; color: string; round: boolean; delay: number };
+    const pieces: Piece[] = [];
+    const fire = (x: number, y: number, angle: number, spread: number, n: number, delay: number) => {
+      for (let i = 0; i < n; i++) {
+        const a = angle + (Math.random() - 0.5) * spread;
+        const speed = (W < 640 ? 11 : 15) * (0.55 + Math.random() * 0.6);
+        pieces.push({
+          x,
+          y,
+          vx: Math.cos(a) * speed,
+          vy: Math.sin(a) * speed,
+          r: Math.random() * Math.PI,
+          spin: (Math.random() - 0.5) * 0.35,
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          round: Math.random() < 0.3,
+          delay,
+        });
+      }
+    };
+    fire(0, H, -Math.PI / 3, 0.7, Math.round(count * 0.35), 0);
+    fire(W, H, (-2 * Math.PI) / 3, 0.7, Math.round(count * 0.35), 0);
+    fire(W / 2, H * 0.55, -Math.PI / 2, 2.2, Math.round(count * 0.3), 180);
+
+    const start = performance.now();
+    let frame = 0;
+    let last = start;
+    const tick = (now: number) => {
+      const dt = Math.min(2, (now - last) / 16.7);
+      last = now;
+      const t = now - start;
+      ctx.clearRect(0, 0, W, H);
+      const fade = t > 2600 ? Math.max(0, 1 - (t - 2600) / 900) : 1;
+      for (const p of pieces) {
+        if (t < p.delay) continue;
+        p.vx *= Math.pow(0.985, dt);
+        p.vy = p.vy * Math.pow(0.985, dt) + 0.32 * dt;
+        p.x += p.vx * dt + Math.sin((t + p.size * 90) / 260) * 0.6;
+        p.y += p.vy * dt;
+        p.r += p.spin * dt;
+        ctx.save();
+        ctx.globalAlpha = fade;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.fillStyle = p.color;
+        if (p.round) {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Squash one side so the strip looks like it's flipping in the air
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, (p.size / 2) * Math.abs(Math.cos(p.r * 2)) + 1);
+        }
+        ctx.restore();
+      }
+      if (fade > 0) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-[60] h-full w-full" />;
+}
+
+function ThanksDialog({ again, place, onClose }: { again: boolean; place?: number; onClose: () => void }) {
   const { addToast } = useUIStore();
   const link = SITE_URL;
   const [copied, setCopied] = useState(false);
@@ -512,7 +604,10 @@ function ThanksDialog({ again, onClose }: { again: boolean; onClose: () => void 
         aria-modal="true"
         aria-labelledby="waitlist-thanks-title"
         id="waitlist-thanks"
-        className="animate-fade-in relative w-full max-w-[340px] rounded-[28px] bg-white px-6 pb-6 pt-5 text-center shadow-[0_40px_90px_-24px_rgba(17,17,17,0.5)] ring-1 ring-black/5"
+        className={cn(
+          again ? 'animate-fade-in' : 'thanks-card',
+          'relative w-full max-w-[340px] rounded-[28px] bg-white px-6 pb-6 pt-5 text-center shadow-[0_40px_90px_-24px_rgba(17,17,17,0.5)] ring-1 ring-black/5'
+        )}
       >
         <button
           ref={closeRef}
@@ -526,17 +621,39 @@ function ThanksDialog({ again, onClose }: { again: boolean; onClose: () => void 
         <p className="text-[13px] font-medium" style={{ color: BRAND_BLUE }}>
           anieghar
         </p>
-        <span className="mx-auto mt-4 flex h-14 w-14 items-center justify-center rounded-full text-white" style={{ backgroundColor: BRAND_BLUE }}>
-          <Check className="h-7 w-7" strokeWidth={3} />
-        </span>
-        <h2 id="waitlist-thanks-title" className="mt-3 text-[22px] font-semibold tracking-tight">
-          {again ? 'You’re on the list' : 'Thank you!'}
-        </h2>
-        <p className="mx-auto mt-1.5 max-w-[250px] text-[13px] leading-relaxed text-muted">
-          {again
-            ? 'Your email is already saved. We’ll let you know as soon as we’re live at your college.'
-            : 'You’re on the waitlist. We’ll let you know as soon as we’re live at your college.'}
-        </p>
+        {again ? (
+          <span className="mx-auto mt-4 flex h-14 w-14 items-center justify-center rounded-full text-white" style={{ backgroundColor: BRAND_BLUE }}>
+            <Check className="h-7 w-7" strokeWidth={3} />
+          </span>
+        ) : (
+          <span className="relative mx-auto mt-4 flex h-16 w-16 items-center justify-center">
+            <span aria-hidden className="thanks-ripple absolute inset-0 rounded-full" style={{ backgroundColor: BRAND_BLUE }} />
+            <span aria-hidden className="thanks-ripple thanks-ripple-late absolute inset-0 rounded-full" style={{ backgroundColor: BRAND_BLUE }} />
+            <span
+              className="thanks-badge relative flex h-16 w-16 items-center justify-center rounded-full text-white shadow-[0_14px_30px_-10px_rgba(0,70,255,0.8)]"
+              style={{ backgroundColor: BRAND_BLUE }}
+            >
+              <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} className="thanks-tick" />
+              </svg>
+            </span>
+          </span>
+        )}
+        <div className={cn(!again && 'stagger')}>
+          <h2 id="waitlist-thanks-title" className="mt-3 text-[24px] font-semibold tracking-tight" style={{ '--i': 5 } as React.CSSProperties}>
+            {again ? 'You’re on the list' : <span className="thanks-shine">Thank you for joining!</span>}
+          </h2>
+          {!again && place ? (
+            <p className="mx-auto mt-2 w-fit rounded-full bg-[#0046FF]/[0.08] px-3.5 py-1 text-[13px] font-semibold" style={{ color: BRAND_BLUE, '--i': 6 } as React.CSSProperties}>
+              You’re student #{place.toLocaleString('en-IN')} 🎉
+            </p>
+          ) : null}
+          <p className="mx-auto mt-2 max-w-[260px] text-[13px] leading-relaxed text-muted" style={{ '--i': 7 } as React.CSSProperties}>
+            {again
+              ? 'Your email is already saved. We’ll let you know as soon as we’re live at your college.'
+              : 'Your spot is saved. You’ll be the first to know when anieghar goes live at your college.'}
+          </p>
+        </div>
 
         <p className="mt-6 text-[13px] font-medium">Tell your friends</p>
         <div className="mt-2.5 flex justify-center gap-2.5">
