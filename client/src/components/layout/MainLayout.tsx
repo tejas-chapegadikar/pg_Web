@@ -102,7 +102,8 @@ function SiteHeader() {
   );
 }
 
-function UserMenu() {
+/** Also used on the landing page */
+export function UserMenu() {
   const { user } = useAuthStore();
   const logout = useLogout();
   const nav = useNavItems();

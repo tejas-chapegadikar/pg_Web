@@ -13,7 +13,7 @@ import { GoogleMapsProvider } from '@/components/maps/GoogleMapsProvider';
 
 // Pages
 import { AuthPage } from '@/pages/auth/AuthPage';
-import { WelcomePage } from '@/pages/auth/WelcomePage';
+import { LandingPage } from '@/pages/landing/LandingPage';
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage';
 import { PGListPage } from '@/pages/pg/PGListPage';
 import { PGDetailsPage } from '@/pages/pg/PGDetailsPage';
@@ -92,7 +92,7 @@ function PublicSite() {
     <GoogleMapsProvider>
         <Routes>
           {/* Front page for visitors who aren't signed in; login is one tap away */}
-          <Route path="/welcome" element={<WelcomePage />} />
+          <Route path="/welcome" element={<LandingPage />} />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/register" element={<AuthPage mode="register" />} />
           {/* Phone OTP now lives on the login page */}

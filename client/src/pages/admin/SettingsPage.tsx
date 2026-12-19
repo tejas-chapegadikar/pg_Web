@@ -150,7 +150,7 @@ function ContentCard({ s, save }: { s: PlatformSettings; save: Save }) {
           save.mutate(form);
         }}
       >
-        <Field label="Announcement" htmlFor="set-announcement" hint={`Shown on the welcome page. ${form.announcement.length}/200`}>
+        <Field label="Announcement" htmlFor="set-announcement" hint={`Replaces “Now live in Jorhat, Assam” on the landing page. ${form.announcement.length}/200`}>
           <Input id="set-announcement" maxLength={200} value={form.announcement} onChange={(e) => setForm({ ...form, announcement: e.target.value })} placeholder="e.g. Now live near Jorhat Engineering College" />
         </Field>
         <Field label="Maintenance message" htmlFor="set-maintenance" hint={`${form.maintenanceMessage.length}/300`}>

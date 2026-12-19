@@ -11,6 +11,14 @@
   --color-backdrop: #eceef2;
   --color-muted: #8a8a93;
   --color-accent: #4f6bed;
+  /* Landing page */
+  --color-brand: #1c56f0;
+  --color-brand-dark: #1646c9;
+  --color-brand-tint: #eaf0ff;
+  --color-panel: #f4f6fb;
+  --color-navy: #0e1530;
+  --color-heading: #111827;
+  --color-body: #4b5563;
   /* Big desktop monitors (1920px+) */
   --breakpoint-3xl: 120rem;
 }

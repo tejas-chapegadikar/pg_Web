@@ -16,13 +16,16 @@ export function AuthPage({ mode }: { mode: Mode }) {
   const location = useLocation();
   const { isAuthenticated, user } = useAuthStore();
   // Set by ProtectedRoute when someone opens a page (e.g. a shared PG link) before signing in
-  const from = (location.state as { from?: { pathname: string; search: string } } | null)?.from;
-  const [role, setRole] = useState<Role>('student');
+  const state = location.state as { from?: { pathname: string; search: string }; role?: Role } | null;
+  const from = state?.from;
+  // "List your PG" on the landing page starts with Broker picked
+  const [role, setRole] = useState<Role>(state?.role ?? 'student');
 
   useEffect(() => {
     if (!isAuthenticated || !user) return;
     // Opening the bare site URL isn't a real destination — send them to their usual landing page
-    const returnTo = from && from.pathname !== '/' ? from.pathname + from.search : homeFor(user.role);
+    // (with a search or filter on it, it is)
+    const returnTo = from && (from.pathname !== '/' || from.search) ? from.pathname + from.search : homeFor(user.role);
     navigate(returnTo, { replace: true });
   }, [isAuthenticated, user, from, navigate]);
 

@@ -26,7 +26,9 @@ export function ProtectedRoute({ role }: ProtectedRouteProps) {
   }, [isAuthenticated, isRoleMismatch, role, addToast]);
 
   if (!isAuthenticated) {
-    return <Navigate to="/welcome" replace state={{ from: location }} />;
+    // Someone who tapped a link on the landing page has already seen it, so go on to login
+    const fromLanding = (location.state as { fromLanding?: boolean } | null)?.fromLanding;
+    return <Navigate to={fromLanding ? '/login' : '/welcome'} replace state={{ from: location }} />;
   }
 
   if (isRoleMismatch && user) {

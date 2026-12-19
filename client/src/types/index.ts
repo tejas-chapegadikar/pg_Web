@@ -52,6 +52,8 @@ export interface UpdateProfilePayload {
 export interface PGLocation {
   address: string;
   city: string;
+  /** Neighbourhood; only on listings added by the team */
+  locality?: string;
   state: string;
   pincode: string;
   coordinates?: {
@@ -91,6 +93,8 @@ export interface PGListing {
   numReviews?: number;
   owner: User | string;
   active: boolean;
+  /** Set by the team in the admin panel; missing on older listings */
+  isVerified?: boolean;
   analytics: {
     views: number;
     inquiries: number;
