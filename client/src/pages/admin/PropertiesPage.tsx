@@ -10,7 +10,7 @@ import { usePropertyActions } from './propertyActions';
 import { Thumb } from './OverviewPage';
 import { listingState } from './labels';
 import {
-  Badge, Button, Card, ConfirmDialog, EmptyState, Field, IconButton, PageHeader, Pager, SearchInput, Select, SkeletonRows, Table, Textarea, td, th,
+  Badge, Button, Card, ConfirmDialog, EmptyState, Field, IconButton, PageHeader, Pager, SearchInput, Select, SkeletonRows, Table, Textarea, mainCol, td, th, wideOnly,
 } from './ui';
 import { fmtDate, titleCase } from './format';
 import { ADMIN } from './adminPath';
@@ -87,7 +87,7 @@ export function PropertiesPage() {
             role="tab"
             aria-selected={q.status === t.value}
             onClick={() => set({ status: t.value })}
-            className={`h-8 shrink-0 rounded-lg px-3 text-[13px] transition-colors ${q.status === t.value ? 'bg-ink font-medium text-white' : 'text-ink/65 hover:bg-black/[0.05] hover:text-ink'}`}
+            className={`h-8 max-lg:h-11 shrink-0 rounded-lg px-3 text-[13px] transition-colors ${q.status === t.value ? 'bg-ink font-medium text-white' : 'text-ink/65 hover:bg-black/[0.05] hover:text-ink'}`}
           >
             {t.label}
           </button>
@@ -97,7 +97,7 @@ export function PropertiesPage() {
       <Card>
         <div className="flex flex-col gap-2 border-b border-black/[0.06] p-3 sm:flex-row">
           <SearchInput value={q.q} onChange={(v) => set({ q: v })} placeholder="Search name, address, contact" className="sm:flex-1" />
-          <div className="grid grid-cols-3 gap-2 sm:flex">
+          <div className="grid grid-cols-2 gap-2 sm:flex">
             <Select aria-label="Type" value={q.type} onChange={(e) => set({ type: e.target.value })} className="sm:w-32">
               <option value="">All types</option>
               <option value="pg">PG</option>
@@ -111,7 +111,7 @@ export function PropertiesPage() {
                 </option>
               ))}
             </Select>
-            <Select aria-label="Sort" value={q.sort} onChange={(e) => set({ sort: e.target.value })} className="sm:w-40">
+            <Select aria-label="Sort" value={q.sort} onChange={(e) => set({ sort: e.target.value })} className="max-sm:col-span-2 sm:w-40">
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
               <option value="rent_asc">Rent: low to high</option>
@@ -143,12 +143,12 @@ export function PropertiesPage() {
               <thead>
                 <tr>
                   <th className={th}>Property</th>
-                  <th className={th}>Type</th>
-                  <th className={th}>Rent</th>
-                  <th className={th}>Room</th>
-                  <th className={th}>For</th>
-                  <th className={th}>Status</th>
-                  <th className={th}>Added</th>
+                  <th className={`${th} ${wideOnly}`}>Type</th>
+                  <th className={`${th} ${wideOnly}`}>Rent</th>
+                  <th className={`${th} ${wideOnly}`}>Room</th>
+                  <th className={`${th} hidden xl:table-cell`}>For</th>
+                  <th className={`${th} ${wideOnly}`}>Status</th>
+                  <th className={`${th} hidden xl:table-cell`}>Added</th>
                   <th className={th}>
                     <span className="sr-only">Actions</span>
                   </th>
@@ -160,8 +160,8 @@ export function PropertiesPage() {
                   const asListing = pg as unknown as PGListing;
                   return (
                     <tr key={pg._id} className="group cursor-pointer transition-colors hover:bg-black/[0.015]" onClick={() => navigate(`${ADMIN}/properties/${pg._id}`)}>
-                      <td className={td}>
-                        <div className="flex min-w-[220px] items-center gap-3">
+                      <td className={`${td} ${mainCol}`}>
+                        <div className="flex items-center gap-3 md:min-w-[200px] md:max-w-[240px] xl:max-w-[300px]">
                           <Thumb src={pg.images?.[0]?.url} />
                           <div className="min-w-0">
                             <p className="flex items-center gap-1 truncate font-medium">
@@ -171,17 +171,24 @@ export function PropertiesPage() {
                             <p className="truncate text-[12px] text-muted">
                               {[pg.location?.locality, titleCase(pg.location?.city)].filter(Boolean).join(', ')}
                             </p>
+                            {/* The other columns are hidden on phones */}
+                            <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-ink/75 md:hidden">
+                              <Badge tone={state.tone}>{state.label}</Badge>
+                              <span>
+                                {pg.propertyType === 'flat' ? 'Flat' : 'PG'} · {formatRent(pg.rent)} · {genderLabel(asListing, true)}
+                              </span>
+                            </p>
                           </div>
                         </div>
                       </td>
-                      <td className={td}>{pg.propertyType === 'flat' ? 'Flat' : 'PG'}</td>
-                      <td className={`${td} tabular-nums`}>{formatRent(pg.rent)}</td>
-                      <td className={td}>{roomLabel(asListing, true)}</td>
-                      <td className={td}>{genderLabel(asListing, true)}</td>
-                      <td className={td}>
+                      <td className={`${td} ${wideOnly}`}>{pg.propertyType === 'flat' ? 'Flat' : 'PG'}</td>
+                      <td className={`${td} ${wideOnly} tabular-nums`}>{formatRent(pg.rent)}</td>
+                      <td className={`${td} ${wideOnly} whitespace-nowrap`}>{roomLabel(asListing, true)}</td>
+                      <td className={`${td} hidden xl:table-cell`}>{genderLabel(asListing, true)}</td>
+                      <td className={`${td} ${wideOnly}`}>
                         <Badge tone={state.tone}>{state.label}</Badge>
                       </td>
-                      <td className={`${td} whitespace-nowrap text-muted`}>{fmtDate(pg.createdAt)}</td>
+                      <td className={`${td} hidden whitespace-nowrap text-muted xl:table-cell`}>{fmtDate(pg.createdAt)}</td>
                       <td className={`${td} text-right`} onClick={(e) => e.stopPropagation()}>
                         <RowMenu
                           pg={pg}
@@ -250,7 +257,7 @@ export function PropertiesPage() {
 }
 
 function RowMenu({ pg, onEdit, onAction, onDelete }: { pg: AdminListing; onEdit: () => void; onAction: (a: string) => void; onDelete: () => void }) {
-  const item = 'flex h-8 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-[13px] outline-none data-[highlighted]:bg-black/[0.05]';
+  const item = 'flex h-8 max-lg:h-11 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-[13px] outline-none data-[highlighted]:bg-black/[0.05]';
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
@@ -259,7 +266,7 @@ function RowMenu({ pg, onEdit, onAction, onDelete }: { pg: AdminListing; onEdit:
         </IconButton>
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Content align="end" sideOffset={4} className="animate-fade-in z-50 min-w-[190px] rounded-lg border border-black/[0.08] bg-white p-1 shadow-xl">
+        <Menu.Content align="end" sideOffset={4} className="animate-fade-in z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[190px] overflow-y-auto rounded-lg border border-black/[0.08] bg-white p-1 shadow-xl">
           <Menu.Item className={item} onSelect={onEdit}>
             <Pencil className="h-4 w-4" /> Edit
           </Menu.Item>

@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { useAdmin } from './adminContext';
 import { ACTION_LABEL, listingState, ROLE_LABEL } from './labels';
 import {
-  Avatar, Badge, Button, Card, ConfirmDialog, Drawer, EmptyState, Field, PageHeader, Pager, SearchInput, Select, SkeletonRows, Table, Textarea, td, th,
+  Avatar, Badge, Button, Card, ConfirmDialog, Drawer, EmptyState, Field, PageHeader, Pager, SearchInput, Select, SkeletonRows, Table, Textarea, mainCol, td, th, wideOnly,
 } from './ui';
 import { fmtDate, fmtDateTime, timeAgo } from './format';
 import { ADMIN } from './adminPath';
@@ -47,7 +47,7 @@ export function UsersPage() {
       <Card>
         <div className="flex flex-col gap-2 border-b border-black/[0.06] p-3 sm:flex-row">
           <SearchInput value={q.q} onChange={(v) => set({ q: v })} placeholder="Search name, email or phone" className="sm:flex-1" />
-          <div className="grid grid-cols-3 gap-2 sm:flex">
+          <div className="grid grid-cols-2 gap-2 sm:flex">
             <Select aria-label="Account type" value={q.role} onChange={(e) => set({ role: e.target.value })} className="sm:w-32">
               <option value="">All types</option>
               <option value="student">Students</option>
@@ -58,7 +58,7 @@ export function UsersPage() {
               <option value="active">Active</option>
               <option value="suspended">Suspended</option>
             </Select>
-            <Select aria-label="Sort" value={q.sort} onChange={(e) => set({ sort: e.target.value })} className="sm:w-36">
+            <Select aria-label="Sort" value={q.sort} onChange={(e) => set({ sort: e.target.value })} className="max-sm:col-span-2 sm:w-36">
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
               <option value="name">Name A–Z</option>
@@ -80,39 +80,43 @@ export function UsersPage() {
               <thead>
                 <tr>
                   <th className={th}>User</th>
-                  <th className={th}>Type</th>
-                  <th className={th}>Phone</th>
-                  <th className={th}>Listings</th>
+                  <th className={`${th} ${wideOnly}`}>Type</th>
+                  <th className={`${th} ${wideOnly}`}>Phone</th>
+                  <th className={`${th} ${wideOnly}`}>Listings</th>
                   <th className={th}>Status</th>
-                  <th className={th}>Joined</th>
-                  <th className={th}>Last sign-in</th>
+                  <th className={`${th} ${wideOnly}`}>Joined</th>
+                  <th className={`${th} ${wideOnly}`}>Last sign-in</th>
                 </tr>
               </thead>
               <tbody>
                 {data.items.map((u) => (
                   <tr key={u._id} className="cursor-pointer transition-colors hover:bg-black/[0.015]" onClick={() => setOpen(u._id)}>
-                    <td className={td}>
-                      <div className="flex min-w-[220px] items-center gap-3">
+                    <td className={`${td} ${mainCol}`}>
+                      <div className="flex items-center gap-3 md:min-w-[220px] md:max-w-[280px]">
                         <Avatar name={u.name || u.email} src={u.avatar} />
                         <div className="min-w-0">
-                          <button type="button" className="block max-w-[240px] truncate text-left font-medium hover:underline" onClick={() => setOpen(u._id)}>
+                          <button type="button" className="block max-w-full truncate text-left font-medium hover:underline" onClick={() => setOpen(u._id)}>
                             {u.name || 'No name yet'}
                           </button>
                           <p className="truncate text-[12px] text-muted">{u.email || '—'}</p>
+                          {/* The other columns are hidden on phones */}
+                          <p className="mt-0.5 truncate text-[12px] text-muted md:hidden">
+                            {u.adminRole ? ROLE_LABEL[u.adminRole] : u.role === 'owner' ? 'Broker' : 'Student'} · joined {fmtDate(u.createdAt)}
+                          </p>
                         </div>
                       </div>
                     </td>
-                    <td className={td}>
+                    <td className={`${td} ${wideOnly}`}>
                       <span className="flex items-center gap-1.5">
                         {u.role === 'owner' ? 'Broker' : 'Student'}
                         {u.adminRole && <Badge tone="dark">{ROLE_LABEL[u.adminRole]}</Badge>}
                       </span>
                     </td>
-                    <td className={`${td} tabular-nums text-ink/80`}>{u.phone || <span className="text-muted">—</span>}</td>
-                    <td className={`${td} tabular-nums`}>{u.role === 'owner' ? u.listingCount : <span className="text-muted">—</span>}</td>
+                    <td className={`${td} ${wideOnly} tabular-nums text-ink/80`}>{u.phone || <span className="text-muted">—</span>}</td>
+                    <td className={`${td} ${wideOnly} tabular-nums`}>{u.role === 'owner' ? u.listingCount : <span className="text-muted">—</span>}</td>
                     <td className={td}>{u.isSuspended ? <Badge tone="red">Suspended</Badge> : <Badge tone="green">Active</Badge>}</td>
-                    <td className={`${td} whitespace-nowrap text-muted`}>{fmtDate(u.createdAt)}</td>
-                    <td className={`${td} whitespace-nowrap text-muted`}>{u.lastLoginAt ? timeAgo(u.lastLoginAt) : '—'}</td>
+                    <td className={`${td} ${wideOnly} whitespace-nowrap text-muted`}>{fmtDate(u.createdAt)}</td>
+                    <td className={`${td} ${wideOnly} whitespace-nowrap text-muted`}>{u.lastLoginAt ? timeAgo(u.lastLoginAt) : '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -234,7 +238,7 @@ function UserDrawer({ id, onClose }: { id: string | null; onClose: () => void })
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-[13px]">Account type</p>
-                    <p className="text-[11.5px] text-muted">Users can’t change this themselves.</p>
+                    <p className="text-[12px] text-muted">Users can’t change this themselves.</p>
                   </div>
                   <Select
                     aria-label="Account type"
@@ -254,7 +258,7 @@ function UserDrawer({ id, onClose }: { id: string | null; onClose: () => void })
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[13px]">Admin access</p>
-                      <p className="text-[11.5px] text-muted">{u.emailVerified ? 'Lets them open this panel.' : 'Needs a verified email first.'}</p>
+                      <p className="text-[12px] text-muted">{u.emailVerified ? 'Lets them open this panel.' : 'Needs a verified email first.'}</p>
                     </div>
                     <Select
                       aria-label="Admin access"
@@ -333,7 +337,7 @@ function UserDrawer({ id, onClose }: { id: string | null; onClose: () => void })
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11.5px] text-muted">{label}</dt>
+      <dt className="text-[12px] text-muted">{label}</dt>
       <dd className="truncate">{value}</dd>
     </div>
   );

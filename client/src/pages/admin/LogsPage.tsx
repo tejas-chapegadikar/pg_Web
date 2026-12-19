@@ -119,7 +119,7 @@ function LogRow({ log: l }: { log: ActivityEntry }) {
             {timeAgo(l.createdAt)} · {fmtDateTime(l.createdAt)}
           </p>
           {changes.length > 0 && (
-            <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="mt-1.5 inline-flex items-center gap-1 text-[12px] text-muted hover:text-ink">
+            <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="tap mt-1.5 inline-flex items-center gap-1 text-[12px] text-muted hover:text-ink">
               {changes.length} field{changes.length === 1 ? '' : 's'} changed
               <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} />
             </button>

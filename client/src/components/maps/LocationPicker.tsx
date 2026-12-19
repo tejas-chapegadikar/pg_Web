@@ -209,7 +209,7 @@ function OsmLocationPicker({ value, onChange, className }: LocationPickerProps) 
                 setQuery('');
                 setResults([]);
               }}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
+              className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -255,7 +255,7 @@ function OsmLocationPicker({ value, onChange, className }: LocationPickerProps) 
       ) : (
         <p className="text-[13px] text-muted">Search above or use your location to drop a pin on the map.</p>
       )}
-      <p className="text-[11px] text-muted">Address search by OpenStreetMap © OpenStreetMap contributors</p>
+      <p className="text-xs text-muted">Address search by OpenStreetMap © OpenStreetMap contributors</p>
     </div>
   );
 }
@@ -485,7 +485,7 @@ function GoogleLocationPicker({ value, onChange, className }: LocationPickerProp
                 setSearchInput('');
                 setSuggestions([]);
               }}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
+              className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>

@@ -81,7 +81,7 @@ export function AdminLogin() {
         <div className="mb-6 flex items-center justify-center gap-2">
           <img src={logo} alt="" className="h-8 w-auto" />
           <span className="text-[19px] font-medium tracking-tight text-[#0046FF]">anieghar</span>
-          <span className="rounded-md bg-ink px-1.5 py-0.5 text-[11px] font-semibold text-white">Admin</span>
+          <span className="rounded-md bg-ink px-1.5 py-0.5 text-[12px] font-semibold text-white">Admin</span>
         </div>
 
         <div className="rounded-2xl border border-black/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">

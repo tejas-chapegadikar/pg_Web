@@ -81,7 +81,7 @@ export function PhotosDialog({ listing, onClose }: { listing: PGListing | null; 
             <Dialog.Close
               aria-label="Close"
               disabled={uploading > 0}
-              className={buttonClasses('ghost', 'sm', 'w-10 shrink-0 px-0 text-muted')}
+              className={buttonClasses('ghost', 'sm', 'w-10 max-lg:w-11 shrink-0 px-0 text-muted')}
             >
               <X className="h-5 w-5" />
             </Dialog.Close>

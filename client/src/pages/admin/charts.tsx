@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { DayCount, LabelCount } from '@/api/admin';
 import { cn } from '@/lib/utils';
 
@@ -14,7 +14,15 @@ export function TrendChart({ data, height = 180, label }: { data: DayCount[]; he
   const [hover, setHover] = useState<number | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const gradId = useId();
-  const W = 600;
+  // Drawn at its real width, so the labels stay the same readable size on phones
+  const [W, setW] = useState(600);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!boxRef.current) return;
+    const watch = new ResizeObserver(([entry]) => setW(Math.max(200, Math.round(entry.contentRect.width))));
+    watch.observe(boxRef.current);
+    return () => watch.disconnect();
+  }, []);
   const H = height;
   const pad = { top: 12, right: 8, bottom: 22, left: 28 };
 
@@ -31,7 +39,7 @@ export function TrendChart({ data, height = 180, label }: { data: DayCount[]; he
       ...d,
     }));
     return { points, max, ticks: [0, step, step * 2, max] };
-  }, [data, H, pad.left, pad.right, pad.top, pad.bottom]);
+  }, [data, W, H, pad.left, pad.right, pad.top, pad.bottom]);
 
   if (!data.length) return null;
   const total = data.reduce((s, d) => s + d.count, 0);
@@ -39,7 +47,7 @@ export function TrendChart({ data, height = 180, label }: { data: DayCount[]; he
   const base = H - pad.bottom;
   const area = `${line} L${points[points.length - 1].x},${base} L${points[0].x},${base} Z`;
   const yFor = (v: number) => pad.top + (H - pad.top - pad.bottom) * (1 - v / max);
-  const labelEvery = Math.ceil(data.length / 6);
+  const labelEvery = Math.ceil(data.length / Math.max(2, Math.min(6, Math.floor(W / 90))));
 
   const onMove = (e: React.PointerEvent) => {
     const rect = svgRef.current!.getBoundingClientRect();
@@ -53,11 +61,11 @@ export function TrendChart({ data, height = 180, label }: { data: DayCount[]; he
   const active = hover != null ? points[hover] : null;
 
   return (
-    <div className="relative">
+    <div ref={boxRef} className="relative">
       <svg
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
-        className="block h-auto w-full touch-none select-none"
+        className="block h-auto w-full touch-pan-y select-none"
         role="img"
         aria-label={`${label}: ${total} in ${data.length} days`}
         onPointerMove={onMove}
@@ -72,14 +80,15 @@ export function TrendChart({ data, height = 180, label }: { data: DayCount[]; he
         {ticks.map((t) => (
           <g key={t}>
             <line x1={pad.left} x2={W - pad.right} y1={yFor(t)} y2={yFor(t)} stroke="#000" strokeOpacity={t === 0 ? 0.12 : 0.05} />
-            <text x={pad.left - 6} y={yFor(t)} textAnchor="end" dominantBaseline="middle" fontSize="10" fill="#8a8a93">
+            <text x={pad.left - 6} y={yFor(t)} textAnchor="end" dominantBaseline="middle" fontSize="12" fill="#8a8a93">
               {t}
             </text>
           </g>
         ))}
         {points.map((p, i) =>
-          i % labelEvery === 0 || i === points.length - 1 ? (
-            <text key={p.date} x={p.x} y={H - 6} textAnchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'} fontSize="10" fill="#8a8a93">
+          // Skip a label that would run into the last one
+          (i % labelEvery === 0 && points.length - 1 - i >= labelEvery * 0.7) || i === points.length - 1 ? (
+            <text key={p.date} x={p.x} y={H - 6} textAnchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'} fontSize="12" fill="#8a8a93">
               {shortDate(p.date)}
             </text>
           ) : null
@@ -95,7 +104,7 @@ export function TrendChart({ data, height = 180, label }: { data: DayCount[]; he
       </svg>
       {active && (
         <div
-          className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-[11.5px] text-white shadow-lg"
+          className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-[12px] text-white shadow-lg"
           style={{ left: `${Math.min(88, Math.max(12, (active.x / W) * 100))}%` }}
         >
           <span className="font-semibold tabular-nums">{active.count}</span> · {shortDate(active.date)}

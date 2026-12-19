@@ -273,7 +273,7 @@ export function PGListPage() {
       </div>
 
       <div className="flex gap-3">
-        <label className="relative flex-1">
+        <label className="relative min-w-0 flex-1">
           <span className="sr-only">Search</span>
           <Search className="pointer-events-none absolute left-5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted" />
           <input
@@ -282,7 +282,7 @@ export function PGListPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by area, address or city"
-            className="h-12 w-full rounded-2xl border border-transparent bg-surface pl-13 pr-5 text-sm outline-none transition-all placeholder:text-muted/80 focus:border-black/10 focus:bg-white focus:ring-4 focus:ring-black/[0.04]"
+            className="h-12 w-full rounded-2xl border border-transparent bg-surface pl-13 max-sm:pl-12 pr-5 max-sm:pr-3 text-ellipsis text-sm outline-none transition-all placeholder:text-muted/80 focus:border-black/10 focus:bg-white focus:ring-4 focus:ring-black/[0.04]"
           />
         </label>
         <button
@@ -294,7 +294,7 @@ export function PGListPage() {
           <SlidersHorizontal className="h-[18px] w-[18px]" />
           <span className="hidden sm:inline">Filters</span>
           {activeCount > 0 && (
-            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-semibold ring-2 ring-white">
+            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-semibold ring-2 ring-white">
               {activeCount}
             </span>
           )}
@@ -344,7 +344,7 @@ export function PGListPage() {
               type="button"
               onClick={() => update((p) => (s.value === 'popular' ? p.delete('sort') : p.set('sort', s.value)))}
               className={cn(
-                'relative shrink-0 whitespace-nowrap pb-3 text-sm font-medium transition-colors',
+                'relative shrink-0 whitespace-nowrap pb-3 max-lg:pt-3 text-sm font-medium transition-colors',
                 sort === s.value ? 'text-ink' : 'text-muted hover:text-ink'
               )}
             >
@@ -366,7 +366,7 @@ export function PGListPage() {
               aria-pressed={view === v}
               onClick={() => update((p) => (v === 'map' ? p.set('view', 'map') : p.delete('view')))}
               className={cn(
-                'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all',
+                'flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 max-lg:h-11 max-lg:min-w-11 text-[13px] font-medium transition-all',
                 view === v ? 'bg-white shadow-sm' : 'text-muted hover:text-ink'
               )}
             >
@@ -400,14 +400,14 @@ export function PGListPage() {
             key={chip.key}
             type="button"
             onClick={() => applyFilters(chip.next)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface pl-3 pr-2 text-[13px] font-medium transition-colors hover:bg-[#ebebee]"
+            className="inline-flex h-8 max-lg:h-11 items-center gap-1.5 rounded-full bg-surface pl-3 pr-2 text-[13px] font-medium transition-colors hover:bg-[#ebebee]"
           >
             {chip.label}
             <X className="h-3.5 w-3.5 text-muted" />
           </button>
         ))}
         {hasAnyFilter && (
-          <button type="button" onClick={clearAll} className="text-[13px] font-medium text-muted underline-offset-4 hover:text-ink hover:underline">
+          <button type="button" onClick={clearAll} className="tap text-[13px] font-medium text-muted underline-offset-4 hover:text-ink hover:underline">
             Clear all
           </button>
         )}
@@ -498,7 +498,7 @@ function BackToTop() {
       tabIndex={show ? 0 : -1}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       className={cn(
-        'fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[13px] font-medium text-white shadow-[0_14px_30px_-12px_rgba(17,17,17,0.6)] transition-all duration-500 ease-out hover:bg-black/85',
+        'fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 max-lg:py-3 text-[13px] font-medium text-white shadow-[0_14px_30px_-12px_rgba(17,17,17,0.6)] transition-all duration-500 ease-out hover:bg-black/85',
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-16 opacity-0'
       )}
     >

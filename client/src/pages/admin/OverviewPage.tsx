@@ -49,7 +49,7 @@ export function OverviewPage() {
           label="Pending approval"
           value={s?.pending}
           loading={isPending}
-          hint={s?.pending ? <Link to={`${ADMIN}/properties?status=pending`} className="underline-offset-2 hover:underline">Review now</Link> : 'Nothing waiting'}
+          hint={s?.pending ? <Link to={`${ADMIN}/properties?status=pending`} className="tap underline-offset-2 hover:underline">Review now</Link> : 'Nothing waiting'}
         />
         <StatCard label="Students" value={s?.students} loading={isPending} hint="Registered accounts" />
         <StatCard label="Brokers" value={s?.brokers} loading={isPending} hint="Registered accounts" />
@@ -75,7 +75,7 @@ export function OverviewPage() {
           <CardHeader
             title="Recently added properties"
             action={
-              <Link to={`${ADMIN}/properties`} className="inline-flex items-center gap-1 text-[12.5px] text-muted hover:text-ink">
+              <Link to={`${ADMIN}/properties`} className="tap inline-flex items-center gap-1 text-[12.5px] text-muted hover:text-ink">
                 All <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             }
@@ -96,7 +96,7 @@ export function OverviewPage() {
                     </div>
                     <div className="flex flex-col items-end gap-1">
                       <Badge tone={state.tone}>{state.label}</Badge>
-                      <span className="text-[11.5px] text-muted">{timeAgo(pg.createdAt)}</span>
+                      <span className="text-[12px] text-muted">{timeAgo(pg.createdAt)}</span>
                     </div>
                   </Link>
                 </li>
@@ -109,7 +109,7 @@ export function OverviewPage() {
           <CardHeader
             title="Recent registrations"
             action={
-              <Link to={`${ADMIN}/users`} className="inline-flex items-center gap-1 text-[12.5px] text-muted hover:text-ink">
+              <Link to={`${ADMIN}/users`} className="tap inline-flex items-center gap-1 text-[12.5px] text-muted hover:text-ink">
                 All <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             }
@@ -126,7 +126,7 @@ export function OverviewPage() {
                   </div>
                   <div className="flex flex-col items-end gap-1">
                     <Badge>{u.role === 'owner' ? 'Broker' : 'Student'}</Badge>
-                    <span className="text-[11.5px] text-muted">{timeAgo(u.createdAt)}</span>
+                    <span className="text-[12px] text-muted">{timeAgo(u.createdAt)}</span>
                   </div>
                 </Link>
               </li>

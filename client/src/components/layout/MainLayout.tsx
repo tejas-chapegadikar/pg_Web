@@ -67,7 +67,7 @@ function SiteHeader() {
       )}
     >
       <div className={cn('flex h-16 items-center gap-8', GUTTER)}>
-        <Link to="/" className="shrink-0" aria-label="Anei Ghar home">
+        <Link to="/" className="tap shrink-0" aria-label="Anei Ghar home">
           <img src={logoMark} alt="Anei Ghar" className="h-10 w-auto" />
         </Link>
         {/* Tablets and phones get these links in the profile menu instead */}
@@ -79,7 +79,7 @@ function SiteHeader() {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-medium transition-colors',
+                  'tap whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-medium transition-colors',
                   isActive ? 'bg-surface text-ink' : 'text-muted hover:text-ink'
                 )
               }
@@ -135,7 +135,7 @@ export function UserMenu() {
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-50 w-60 rounded-2xl border border-black/[0.06] bg-white p-1.5 font-display text-ink shadow-[0_20px_50px_-20px_rgba(17,17,17,0.35)] animate-fade-in"
+          className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-60 overflow-y-auto rounded-2xl border border-black/[0.06] bg-white p-1.5 font-display text-ink shadow-[0_20px_50px_-20px_rgba(17,17,17,0.35)] animate-fade-in"
         >
           <div className="px-3 py-2.5">
             <p className="truncate text-sm font-medium">{user.name}</p>
@@ -147,7 +147,7 @@ export function UserMenu() {
             <DropdownMenu.Item key={item.to} asChild>
               <Link
                 to={item.to}
-                className="block rounded-xl px-3 py-2.5 text-sm outline-none data-[highlighted]:bg-surface lg:hidden"
+                className="block rounded-xl px-3 py-3 text-sm outline-none data-[highlighted]:bg-surface lg:hidden"
               >
                 {item.label}
               </Link>
@@ -157,7 +157,7 @@ export function UserMenu() {
             <DropdownMenu.Item asChild>
               <Link
                 to="/dashboard/listings/new"
-                className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium outline-none data-[highlighted]:bg-surface sm:hidden"
+                className="flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-medium outline-none data-[highlighted]:bg-surface sm:hidden"
               >
                 <Plus className="h-4 w-4" />
                 Add listing
@@ -169,7 +169,7 @@ export function UserMenu() {
             id="logout-btn"
             // Clearing the session makes ProtectedRoute send them to /login
             onSelect={() => logout.mutate()}
-            className="flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-red-600 outline-none data-[highlighted]:bg-red-50"
+            className="flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 max-lg:py-3 text-sm text-red-600 outline-none data-[highlighted]:bg-red-50"
           >
             <LogOut className="h-4 w-4" />
             Log out

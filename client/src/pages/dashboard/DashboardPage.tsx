@@ -67,7 +67,7 @@ export function DashboardPage() {
                   No requests yet. Students’ visit requests will show up here.
                 </p>
               ) : (
-                <ul className="divide-y divide-black/[0.06]">
+                <ul className="-my-3.5 divide-y divide-black/[0.06]">
                   {requests.slice(0, 5).map((inq) => (
                     <RequestRow key={inq._id} inquiry={inq} />
                   ))}
@@ -111,7 +111,7 @@ function RequestRow({ inquiry }: { inquiry: Inquiry }) {
   const pg = typeof inquiry.pg === 'object' ? inquiry.pg : undefined;
   return (
     <li>
-      <Link to="/dashboard/inquiries" className="flex items-start gap-3 py-3.5 first:pt-0 last:pb-0">
+      <Link to="/dashboard/inquiries" className="flex items-start gap-3 py-3.5 ">
         <Avatar name={student?.name} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-3">
@@ -135,10 +135,10 @@ function RequestRow({ inquiry }: { inquiry: Inquiry }) {
 
 function Panel({ title, link, children }: { title: string; link: { to: string; label: string }; children: React.ReactNode }) {
   return (
-    <section className="rounded-[28px] border border-black/[0.06] bg-white p-5 sm:p-6">
+    <section className="min-w-0 rounded-[28px] border border-black/[0.06] bg-white p-5 sm:p-6">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-        <Link to={link.to} className="text-[13px] font-medium text-muted transition-colors hover:text-ink">
+        <Link to={link.to} className="tap text-[13px] font-medium text-muted transition-colors hover:text-ink">
           {link.label}
         </Link>
       </div>

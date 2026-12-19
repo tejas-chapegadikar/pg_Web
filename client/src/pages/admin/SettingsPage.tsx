@@ -185,7 +185,7 @@ function CitiesCard({ s, save }: { s: PlatformSettings; save: Save }) {
       <div className="space-y-4 p-5">
         <ul className="flex flex-wrap gap-2">
           {s.cities.map((c) => (
-            <li key={c} className="inline-flex h-8 items-center gap-1 rounded-lg border border-black/10 pl-3 pr-1 text-[13px]">
+            <li key={c} className="inline-flex h-8 max-lg:h-11 items-center gap-1 rounded-lg border border-black/10 pl-3 pr-1 text-[13px]">
               {titleCase(c)}
               <button
                 type="button"
@@ -193,7 +193,7 @@ function CitiesCard({ s, save }: { s: PlatformSettings; save: Save }) {
                 title="Remove"
                 disabled={save.isPending || s.cities.length <= 1}
                 onClick={() => save.mutate({ cities: s.cities.filter((x) => x !== c) })}
-                className="flex h-6 w-6 items-center justify-center rounded-md text-ink/50 hover:bg-black/[0.05] hover:text-ink disabled:opacity-30"
+                className="tap flex h-6 w-6 items-center justify-center rounded-md text-ink/50 hover:bg-black/[0.05] hover:text-ink disabled:opacity-30"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

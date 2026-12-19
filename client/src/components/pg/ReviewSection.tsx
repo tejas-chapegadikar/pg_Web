@@ -67,7 +67,7 @@ export function ReviewSection({ pgId }: ReviewSectionProps) {
               }
               setShowForm(!showForm);
             }}
-            className="h-10 rounded-2xl border border-black/[0.08] px-4 text-[13px] font-medium transition-colors hover:bg-surface"
+            className="h-10 max-lg:h-11 rounded-2xl border border-black/[0.08] px-4 text-[13px] font-medium transition-colors hover:bg-surface"
           >
             {userExistingReview ? 'Edit your review' : 'Write a review'}
           </button>
@@ -105,7 +105,7 @@ export function ReviewSection({ pgId }: ReviewSectionProps) {
         <form onSubmit={handleSubmit} className="mb-5 space-y-4 rounded-[24px] border border-black/[0.08] p-5 animate-fade-in">
           <div>
             <p className="mb-2 text-[13px] font-medium">Your rating</p>
-            <div className="flex items-center gap-1">
+            <div className="-ml-2 flex items-center">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
@@ -114,7 +114,7 @@ export function ReviewSection({ pgId }: ReviewSectionProps) {
                   onClick={() => setRating(star)}
                   onMouseEnter={() => setHoverRating(star)}
                   onMouseLeave={() => setHoverRating(0)}
-                  className="p-0.5 transition-transform hover:scale-110"
+                  className="p-2 transition-transform hover:scale-110"
                 >
                   <Star
                     className={cn(
@@ -189,7 +189,7 @@ export function ReviewSection({ pgId }: ReviewSectionProps) {
                         disabled={deleteReview.isPending}
                         aria-label="Delete your review"
                         title="Delete your review"
-                        className="rounded-lg p-1.5 text-muted transition-colors hover:bg-red-50 hover:text-red-600"
+                        className="tap rounded-lg p-1.5 text-muted transition-colors hover:bg-red-50 hover:text-red-600"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

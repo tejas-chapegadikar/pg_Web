@@ -31,7 +31,7 @@ export function ToastContainer() {
             type="button"
             aria-label="Dismiss"
             onClick={() => removeToast(toast.id)}
-            className="shrink-0 text-white/50 transition-colors hover:text-white"
+            className="tap shrink-0 text-white/50 transition-colors hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>

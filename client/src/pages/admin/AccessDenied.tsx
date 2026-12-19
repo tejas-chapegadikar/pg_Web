@@ -34,7 +34,7 @@ export function AccessDenied({ status }: { status?: number }) {
             ? `${user?.email ?? 'This account'} isn’t on the anieghar team.`
             : 'Check your internet connection and reload the page.'}
         </p>
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
           {denied ? (
             <Button variant="primary" onClick={switchAccount}>
               Sign in with another account

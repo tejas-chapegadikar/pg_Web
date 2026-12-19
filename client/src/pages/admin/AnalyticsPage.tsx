@@ -34,7 +34,7 @@ export function AnalyticsPage() {
                 role="radio"
                 aria-checked={days === d}
                 onClick={() => setDays(d)}
-                className={cn('h-8 rounded-md px-3 text-[13px] transition-colors', days === d ? 'bg-ink font-medium text-white' : 'text-ink/65 hover:text-ink')}
+                className={cn('h-8 rounded-md px-3 max-lg:h-11 text-[13px] transition-colors', days === d ? 'bg-ink font-medium text-white' : 'text-ink/65 hover:text-ink')}
               >
                 {d === 365 ? '1 year' : `${d} days`}
               </button>
@@ -84,7 +84,7 @@ export function AnalyticsPage() {
             <div className="overflow-x-auto px-5 py-4">
               <table className="w-full text-[13px]">
                 <thead>
-                  <tr className="text-left text-[12px] text-muted">
+                  <tr className="text-left text-[12px] text-muted [&>th]:pr-3">
                     <th className="pb-2 font-medium">Type</th>
                     <th className="pb-2 font-medium">Listings</th>
                     <th className="pb-2 font-medium">Average</th>
@@ -118,7 +118,7 @@ export function AnalyticsPage() {
             <ul className="divide-y divide-black/[0.05]">
               {data?.topViewed.map((pg) => (
                 <li key={pg._id}>
-                  <Link to={`${ADMIN}/properties/${pg._id}`} className="flex items-center justify-between gap-3 px-5 py-2.5 text-[13px] hover:bg-black/[0.02]">
+                  <Link to={`${ADMIN}/properties/${pg._id}`} className="flex items-center justify-between gap-3 px-5 py-2.5 max-lg:min-h-11 text-[13px] hover:bg-black/[0.02]">
                     <span className="min-w-0 truncate">
                       {pg.title} <span className="text-muted">· {titleCase(pg.location?.city)}</span>
                     </span>

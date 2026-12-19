@@ -122,13 +122,13 @@ export function PGDetailsPage() {
       <div className="mt-6 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-[26px] font-semibold leading-tight tracking-tight sm:text-[28px]">{pg.title}</h1>
-          <p className="mt-1.5 flex items-center gap-1.5 text-sm capitalize text-muted">
-            <MapPin className="h-4 w-4 shrink-0" />
+          <p className="mt-1.5 flex items-start gap-1.5 text-sm capitalize text-muted">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
             {pg.location.address}, {pg.location.city}, {pg.location.state} {pg.location.pincode}
           </p>
         </div>
         {Boolean(pg.ratingAverage) && (
-          <a href="#reviews" className="flex shrink-0 items-center gap-2 rounded-2xl bg-surface py-1.5 pl-1.5 pr-3 text-sm">
+          <a href="#reviews" className="flex shrink-0 items-center gap-2 rounded-2xl bg-surface py-1.5 pl-1.5 pr-3 text-sm max-lg:min-h-11">
             <span className="flex items-center gap-1 rounded-xl bg-accent px-2 py-1 font-semibold text-white">
               <Star className="h-3.5 w-3.5 fill-current" />
               {pg.ratingAverage?.toFixed(1)}
@@ -323,19 +323,19 @@ function Lightbox({
             if (e.key === 'ArrowLeft') step(-1);
           }}
         >
-          <div className="flex items-center justify-between p-4">
+          <div className="flex items-center justify-between gap-4 p-4">
             <Dialog.Title className="truncate text-sm font-medium">{title}</Dialog.Title>
             <Dialog.Description className="sr-only">Photo gallery</Dialog.Description>
-            <div className="flex items-center gap-4">
+            <div className="flex shrink-0 items-center gap-4">
               <span className="text-sm text-white/70">
                 {i + 1} / {images.length}
               </span>
-              <Dialog.Close aria-label="Close" className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 hover:bg-white/20">
+              <Dialog.Close aria-label="Close" className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 hover:bg-white/20">
                 <X className="h-5 w-5" />
               </Dialog.Close>
             </div>
           </div>
-          <div className="relative flex flex-1 items-center justify-center px-4 pb-6 sm:px-20">
+          <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-6 sm:px-20">
             {open && <img src={images[i].url} alt="" className="max-h-full max-w-full rounded-2xl object-contain" />}
             {images.length > 1 && (
               <>
@@ -537,10 +537,10 @@ function RequestSent({ inquiry, justSent, onAgain }: { inquiry: Inquiry; justSen
         </div>
       </div>
       <div className="mt-3 flex gap-4 pl-8 text-[13px] font-medium">
-        <Link to="/dashboard/inquiries" className="text-emerald-900 underline underline-offset-4">
+        <Link to="/dashboard/inquiries" className="tap text-emerald-900 underline underline-offset-4">
           My requests
         </Link>
-        <button type="button" onClick={onAgain} className="text-emerald-900/70 hover:text-emerald-900">
+        <button type="button" onClick={onAgain} className="tap text-emerald-900/70 hover:text-emerald-900">
           Send another
         </button>
       </div>
@@ -616,7 +616,7 @@ function LocationMap({ pg }: { pg: PGListing }) {
           href={`https://www.google.com/maps/search/?api=1&query=${query}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex shrink-0 items-center gap-1.5 text-[13px] font-medium hover:underline"
+          className="tap flex shrink-0 items-center gap-1.5 text-[13px] font-medium hover:underline"
         >
           Open in Maps <ExternalLink className="h-3.5 w-3.5" />
         </a>
@@ -632,7 +632,7 @@ function ExpandableText({ text }: { text: string }) {
     <div>
       <p className={cn('whitespace-pre-line text-sm leading-relaxed text-muted', long && !expanded && 'line-clamp-4')}>{text}</p>
       {long && (
-        <button type="button" onClick={() => setExpanded((e) => !e)} className="mt-2 text-sm font-medium underline underline-offset-4">
+        <button type="button" onClick={() => setExpanded((e) => !e)} className="tap mt-2 text-sm font-medium underline underline-offset-4">
           {expanded ? 'Show less' : 'Read more'}
         </button>
       )}

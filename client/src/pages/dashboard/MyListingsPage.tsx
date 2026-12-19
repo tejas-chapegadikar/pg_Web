@@ -73,7 +73,7 @@ export function MyListingsPage() {
                 type="button"
                 onClick={() => setFilter(t.value)}
                 className={cn(
-                  'relative pb-3 text-sm font-medium transition-colors',
+                  'relative pb-3 max-lg:min-w-11 max-lg:pt-3 text-sm font-medium transition-colors',
                   filter === t.value ? 'text-ink' : 'text-muted hover:text-ink'
                 )}
               >
@@ -118,7 +118,7 @@ function ListingRow({ pg, onPhotos, onDelete }: { pg: PGListing; onPhotos: () =>
             <button
               type="button"
               onClick={onPhotos}
-              className="flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 transition-colors hover:bg-amber-100"
+              className="tap flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 transition-colors hover:bg-amber-100"
             >
               <ImagePlus className="h-3 w-3" /> No photos · Add
             </button>
@@ -127,9 +127,11 @@ function ListingRow({ pg, onPhotos, onDelete }: { pg: PGListing; onPhotos: () =>
         <Link to={`/pg/${pg._id}`} className="mt-2 block truncate text-[15px] font-semibold hover:underline">
           {pg.title}
         </Link>
-        <p className="mt-0.5 flex items-center gap-1 truncate text-[13px] capitalize text-muted">
+        <p className="mt-0.5 flex items-center gap-1 text-[13px] capitalize text-muted">
           <MapPin className="h-3.5 w-3.5 shrink-0" />
-          {pg.location.address}, {pg.location.city}
+          <span className="truncate">
+            {pg.location.address}, {pg.location.city}
+          </span>
         </p>
         <p className="mt-2 text-[13px]">
           <span className="font-semibold text-accent">{formatRent(pg.rent)}</span>
@@ -166,7 +168,7 @@ function ListingRow({ pg, onPhotos, onDelete }: { pg: PGListing; onPhotos: () =>
             aria-label={`Delete ${pg.title}`}
             title="Delete"
             onClick={onDelete}
-            className={buttonClasses('ghost', 'sm', 'w-10 px-0 text-muted hover:bg-red-50 hover:text-red-600')}
+            className={buttonClasses('ghost', 'sm', 'w-10 max-lg:w-11 px-0 text-muted hover:bg-red-50 hover:text-red-600')}
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -207,7 +209,7 @@ function AvailabilityControl({ pg }: { pg: PGListing }) {
           id={`availability-${pg._id}`}
           onClick={() => save(isAvailable ? 0 : 1)}
           disabled={updatePG.isPending}
-          className={cn('relative h-6 w-11 rounded-full transition-colors', isAvailable ? 'bg-ink' : 'bg-black/15')}
+          className={cn('tap h-6 w-11 rounded-full transition-colors', isAvailable ? 'bg-ink' : 'bg-black/15')}
         >
           <span
             className={cn(
@@ -230,7 +232,7 @@ function AvailabilityControl({ pg }: { pg: PGListing }) {
           id={`vacancy-dec-${pg._id}`}
           onClick={() => save(rooms - 1)}
           disabled={rooms <= 0 || updatePG.isPending}
-          className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white disabled:opacity-30"
+          className="flex h-7 w-7 max-lg:h-11 max-lg:w-11 items-center justify-center rounded-lg transition-colors hover:bg-white disabled:opacity-30"
         >
           <Minus className="h-3.5 w-3.5" />
         </button>
@@ -243,7 +245,7 @@ function AvailabilityControl({ pg }: { pg: PGListing }) {
           id={`vacancy-inc-${pg._id}`}
           onClick={() => save(rooms + 1)}
           disabled={rooms >= pg.totalRooms || updatePG.isPending}
-          className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-white disabled:opacity-30"
+          className="flex h-7 w-7 max-lg:h-11 max-lg:w-11 items-center justify-center rounded-lg transition-colors hover:bg-white disabled:opacity-30"
         >
           <Plus className="h-3.5 w-3.5" />
         </button>
@@ -271,7 +273,7 @@ function DeleteDialog({ listing, onClose }: { listing: PGListing | null; onClose
     <Dialog.Root open={Boolean(listing)} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] animate-fade-in" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[28px] bg-white p-6 font-display text-ink shadow-2xl animate-fade-in">
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto -translate-x-1/2 -translate-y-1/2 rounded-[28px] bg-white p-6 font-display text-ink shadow-2xl animate-fade-in">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50 text-red-600">
             <Trash2 className="h-5 w-5" />
           </span>

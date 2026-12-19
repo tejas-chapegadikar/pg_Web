@@ -95,7 +95,7 @@ export function ResetPasswordPage() {
             <Button type="submit" id="reset-submit-btn" loading={isSubmitting} className="w-full">
               Save new password
             </Button>
-            <Link to="/login" className="flex items-center justify-center gap-1.5 pt-1 text-[13px] font-medium text-muted hover:text-ink">
+            <Link to="/login" className="tap flex items-center justify-center gap-1.5 pt-1 text-[13px] font-medium text-muted hover:text-ink">
               <ArrowLeft className="h-3.5 w-3.5" /> Back to sign in
             </Link>
           </form>

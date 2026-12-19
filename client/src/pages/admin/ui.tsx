@@ -26,6 +26,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       className={cn(
         'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+        'max-lg:h-11',
         size === 'sm' ? 'h-8 px-3 text-[13px]' : 'h-9 px-3.5 text-[13.5px]',
         variant === 'primary' && 'bg-ink text-white hover:bg-black/80',
         variant === 'secondary' && 'border border-black/10 bg-white text-ink hover:bg-black/[0.03]',
@@ -48,7 +49,7 @@ export function IconButton({ label, className, children, ...rest }: React.Button
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink/60 transition-colors hover:bg-black/[0.05] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:opacity-40',
+        'inline-flex h-8 w-8 max-lg:h-11 max-lg:w-11 shrink-0 items-center justify-center rounded-lg text-ink/60 transition-colors hover:bg-black/[0.05] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:opacity-40',
         className
       )}
       {...rest}
@@ -61,7 +62,7 @@ export function IconButton({ label, className, children, ...rest }: React.Button
 // ── Form fields ──────────────────────────────────────────────────────────────
 
 export const inputClass =
-  'h-9 w-full rounded-lg border border-black/10 bg-white px-3 text-[13.5px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-black/35 focus:border-ink/60 focus:ring-2 focus:ring-black/5 disabled:bg-black/[0.03]';
+  'h-9 max-lg:h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-[13.5px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-black/35 focus:border-ink/60 focus:ring-2 focus:ring-black/5 disabled:bg-black/[0.03]';
 
 export function Field({
   label,
@@ -103,7 +104,7 @@ export function Select({ className, children, ...rest }: React.SelectHTMLAttribu
 const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-opacity='.5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`;
 
 export function Textarea({ className, ...rest }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className={cn(inputClass, 'h-auto min-h-[88px] resize-y py-2 leading-relaxed', className)} {...rest} />;
+  return <textarea className={cn(inputClass, 'h-auto max-lg:h-auto min-h-[88px] resize-y py-2 leading-relaxed', className)} {...rest} />;
 }
 
 export function Toggle({ checked, onChange, label, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
@@ -116,7 +117,7 @@ export function Toggle({ checked, onChange, label, disabled }: { checked: boolea
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-50',
+        'tap inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:opacity-50',
         checked ? 'bg-ink' : 'bg-black/15'
       )}
     >
@@ -151,7 +152,7 @@ export function SearchInput({ value, onChange, placeholder, className }: { value
 
 export function Card({ className, children, ...rest }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn('rounded-xl border border-black/[0.08] bg-white', className)} {...rest}>
+    <div className={cn('min-w-0 rounded-xl border border-black/[0.08] bg-white', className)} {...rest}>
       {children}
     </div>
   );
@@ -193,7 +194,7 @@ export type Tone = keyof typeof TONES;
 
 export function Badge({ tone = 'neutral', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11.5px] font-medium', TONES[tone], className)}>
+    <span className={cn('inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[12px] font-medium', TONES[tone], className)}>
       {children}
     </span>
   );
@@ -239,16 +240,22 @@ export function SkeletonRows({ rows = 6, cols = 5 }: { rows?: number; cols?: num
   );
 }
 
-/** Tables scroll sideways inside their card on narrow screens; the page itself never does */
+/**
+ * Phones show only the main columns (hide the rest with `wideOnly`); from tablets up every column shows,
+ * scrolling sideways inside the card if needed. `relative` keeps sr-only text inside the scroll area.
+ */
 export function Table({ children }: { children: ReactNode }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[720px] border-collapse text-left text-[13px]">{children}</table>
+    <div className="relative overflow-x-auto">
+      <table className="w-full md:min-w-[640px] border-collapse text-left text-[13px]">{children}</table>
     </div>
   );
 }
 export const th = 'whitespace-nowrap border-b border-black/[0.06] bg-black/[0.015] px-4 py-2.5 text-[12px] font-medium text-muted first:pl-5 last:pr-5';
-export const td = 'border-b border-black/[0.05] px-4 py-3 align-middle first:pl-5 last:pr-5';
+export const td = 'border-b border-black/[0.05] px-4 py-3 align-middle first:pl-5 last:pr-5 max-md:last:pr-3';
+/** The first column takes all the room on phones and cuts off long names */
+export const mainCol = 'max-md:w-full max-md:max-w-0 max-md:pr-1';
+export const wideOnly = 'hidden md:table-cell';
 
 export function Pager({ info, onPage }: { info?: PaginationInfo; onPage: (p: number) => void }) {
   if (!info || info.total === 0) return null;
@@ -321,7 +328,7 @@ export function Dialog({ open, onClose, title, children, footer }: { open: boole
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="animate-fade-in absolute inset-0 bg-black/30" onClick={onClose} />
-      <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={id} tabIndex={-1} className="animate-fade-in relative w-full max-w-md rounded-xl bg-white shadow-2xl outline-none">
+      <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={id} tabIndex={-1} className="animate-fade-in relative max-h-full w-full max-w-md overflow-y-auto rounded-xl bg-white shadow-2xl outline-none">
         <div className="flex items-center justify-between px-5 pt-4">
           <h2 id={id} className="text-[15px] font-semibold">
             {title}
@@ -331,7 +338,7 @@ export function Dialog({ open, onClose, title, children, footer }: { open: boole
           </IconButton>
         </div>
         <div className="px-5 pb-5 pt-2 text-[13.5px] text-ink/80">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-black/[0.06] px-5 py-3">{footer}</div>}
+        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-black/[0.06] px-5 py-3">{footer}</div>}
       </div>
     </div>
   );
@@ -419,7 +426,7 @@ export function Avatar({ name, src, size = 32 }: { name?: string; src?: string; 
   return src && !broken ? (
     <img src={src} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />
   ) : (
-    <span className="flex shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-[11px] font-semibold text-ink/70" style={{ width: size, height: size }}>
+    <span className="flex shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-[12px] font-semibold text-ink/70" style={{ width: size, height: size }}>
       {initials(name)}
     </span>
   );

@@ -49,7 +49,7 @@ function BrokerInbox() {
             type="button"
             onClick={() => setStatus(t.value)}
             className={cn(
-              'relative shrink-0 pb-3 text-sm font-medium transition-colors',
+              'relative shrink-0 pb-3 max-lg:min-w-11 max-lg:pt-3 text-sm font-medium transition-colors',
               status === t.value ? 'text-ink' : 'text-muted hover:text-ink'
             )}
           >
@@ -100,7 +100,7 @@ function BrokerRequestCard({ inquiry }: { inquiry: Inquiry }) {
   };
 
   return (
-    <li className="rounded-[24px] border border-black/[0.06] bg-white p-5">
+    <li className="min-w-0 rounded-[24px] border border-black/[0.06] bg-white p-5">
       <div className="flex items-start gap-4">
         <Avatar name={student?.name} className="h-11 w-11" />
         <div className="min-w-0 flex-1">
@@ -124,19 +124,19 @@ function BrokerRequestCard({ inquiry }: { inquiry: Inquiry }) {
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {inquiry.visitDate && (
-              <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-violet-50 px-3 text-[13px] font-medium text-violet-800">
+              <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-violet-50 px-3 text-[13px] font-medium text-violet-800">
                 <CalendarDays className="h-4 w-4" />
                 Wants to visit {formatVisitDate(inquiry.visitDate)}
               </span>
             )}
             {inquiry.phone && (
-              <a href={`tel:${inquiry.phone}`} className={buttonClasses('secondary', 'sm', 'h-9')}>
+              <a href={`tel:${inquiry.phone}`} className={buttonClasses('secondary', 'sm')}>
                 <Phone className="h-3.5 w-3.5" />
                 {inquiry.phone}
               </a>
             )}
             {whatsapp && (
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClasses('secondary', 'sm', 'h-9')}>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClasses('secondary', 'sm')}>
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp
               </a>

@@ -175,7 +175,7 @@ function FilterForm({ initial, onApply }: { initial: ListingFilterValues; onAppl
             aria-checked={draft.includeFull}
             onClick={() => set({ includeFull: !draft.includeFull })}
             className={cn(
-              'relative h-6 w-11 shrink-0 rounded-full transition-colors',
+              'tap h-6 w-11 shrink-0 rounded-full transition-colors',
               draft.includeFull ? 'bg-ink' : 'bg-black/15'
             )}
           >
@@ -232,9 +232,9 @@ function PriceRange({ min, max, onChange }: { min: number; max: number; onChange
           {max >= PRICE_MAX ? `${formatRent(PRICE_MAX)}+` : formatRent(max)}
         </span>
       </div>
-      <div className="relative h-6">
+      <div className="relative h-6 max-lg:h-8">
         {/* Inset by half a thumb so the fill lines up with the thumb centres */}
-        <div className="absolute inset-x-[11px] top-1/2 h-1 -translate-y-1/2 rounded-full bg-black/10">
+        <div className="absolute inset-x-[11px] max-lg:inset-x-[14px] top-1/2 h-1 -translate-y-1/2 rounded-full bg-black/10">
           <div
             className="absolute h-full rounded-full bg-ink"
             style={{ left: `${pct(min)}%`, right: `${100 - pct(max)}%` }}

@@ -269,7 +269,7 @@ function PropertyEditor({ id, pg, cityOptions, initial }: { id?: string; pg?: Ad
                       aria-checked={form.propertyType === t}
                       onClick={() => set('propertyType', t)}
                       className={cn(
-                        'h-10 rounded-lg border text-[13.5px] font-medium transition-colors',
+                        'h-10 max-lg:h-11 rounded-lg border text-[13.5px] font-medium transition-colors',
                         form.propertyType === t ? 'border-ink bg-ink text-white' : 'border-black/10 hover:bg-black/[0.03]'
                       )}
                     >
@@ -398,7 +398,7 @@ function PropertyEditor({ id, pg, cityOptions, initial }: { id?: string; pg?: Ad
                       aria-pressed={on}
                       onClick={() => set('amenities', on ? form.amenities.filter((a) => a !== value) : [...form.amenities, value])}
                       className={cn(
-                        'inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[13px] transition-colors',
+                        'inline-flex h-8 max-lg:h-11 items-center gap-1.5 rounded-lg border px-2.5 text-[13px] transition-colors',
                         on ? 'border-ink bg-ink text-white' : 'border-black/10 text-ink/75 hover:bg-black/[0.03]'
                       )}
                     >
@@ -464,7 +464,7 @@ function StatusCard({ pg }: { pg: AdminListing }) {
       <CardHeader
         title="Status"
         action={
-          <a href={`/pg/${pg._id}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12.5px] text-muted hover:text-ink" title="Opens in the main app (when the site is public)">
+          <a href={`/pg/${pg._id}`} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1 text-[12.5px] text-muted hover:text-ink" title="Opens in the main app (when the site is public)">
             View <ExternalLink className="h-3.5 w-3.5" />
           </a>
         }
@@ -509,7 +509,7 @@ function StatusCard({ pg }: { pg: AdminListing }) {
             ['Requests', pg.analytics?.inquiries],
           ].map(([l, v]) => (
             <div key={l as string} className="rounded-lg bg-black/[0.025] py-2">
-              <dt className="text-[11.5px] text-muted">{l}</dt>
+              <dt className="text-[12px] text-muted">{l}</dt>
               <dd className="text-[15px] font-semibold tabular-nums">{(v as number) ?? 0}</dd>
             </div>
           ))}
@@ -555,7 +555,7 @@ function Row({ label, hint, children }: { label: string; hint: string; children:
     <div className="flex items-center justify-between gap-3 px-3 py-2.5">
       <div>
         <p className="text-[13px]">{label}</p>
-        <p className="text-[11.5px] text-muted">{hint}</p>
+        <p className="text-[12px] text-muted">{hint}</p>
       </div>
       {children}
     </div>
@@ -629,12 +629,12 @@ function PhotosCard({ pg, queued, onQueue }: { pg?: AdminListing; queued: File[]
     <Card>
       <CardHeader title="Photos" description={pg ? 'The first photo is the cover.' : 'Uploaded when you add the property.'} />
       <div className="p-4">
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {images.map((img, i) => (
             <div key={img.publicId} className="group relative aspect-square overflow-hidden rounded-lg bg-black/[0.04]">
               <img src={img.url} alt={`Photo ${i + 1}`} loading="lazy" className="h-full w-full object-cover" />
-              {i === 0 && <span className="absolute left-1.5 top-1.5 rounded bg-ink/80 px-1.5 py-px text-[10.5px] font-medium text-white">Cover</span>}
-              <div className="absolute inset-x-1 bottom-1 flex justify-end gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+              {i === 0 && <span className="absolute left-1.5 top-1.5 rounded bg-ink/80 px-1.5 py-px text-[12px] font-medium text-white">Cover</span>}
+              <div className="absolute inset-x-1 bottom-1 flex justify-end gap-1 opacity-100 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100">
                 {i > 0 && (
                   <IconButton label="Make cover photo" className="h-7 w-7 bg-white/95 shadow" onClick={() => cover.mutate(img.publicId)}>
                     <Star className="h-3.5 w-3.5" />

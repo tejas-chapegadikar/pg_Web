@@ -51,7 +51,7 @@ function PGMarker({ pg, isSelected, onClick }: MarkerWithInfoProps) {
           <MapPin className="h-3 w-3" />
           {formatCurrency(pg.rent)}
           {Boolean(pg.ratingAverage) && (
-            <span className="ml-1 inline-flex items-center text-[10px] text-amber-500">
+            <span className="ml-1 inline-flex items-center text-xs text-amber-500">
               ★{pg.ratingAverage}
             </span>
           )}
@@ -77,7 +77,7 @@ function PGMarker({ pg, isSelected, onClick }: MarkerWithInfoProps) {
             <div className="flex items-start justify-between gap-1">
               <p className="font-bold text-slate-800 text-sm leading-tight line-clamp-2">{pg.title}</p>
               {Boolean(pg.ratingAverage) && (
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-50 border border-amber-200 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 shrink-0">
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-50 border border-amber-200 px-1.5 py-0.5 text-xs font-bold text-amber-700 shrink-0">
                   <Star className="h-2.5 w-2.5 fill-current text-amber-400" />
                   {pg.ratingAverage}
                 </span>
@@ -98,7 +98,7 @@ function PGMarker({ pg, isSelected, onClick }: MarkerWithInfoProps) {
             </div>
             <Link
               to={`/pg/${pg._id}`}
-              className="mt-2.5 flex w-full items-center justify-center rounded-lg bg-ink py-1.5 text-xs font-medium text-white transition-colors hover:bg-black/85"
+              className="mt-2.5 flex w-full items-center justify-center rounded-lg bg-ink py-1.5 max-lg:min-h-11 text-xs font-medium text-white transition-colors hover:bg-black/85"
             >
               View Details →
             </Link>
@@ -153,7 +153,7 @@ export function PGMapView({ listings }: PGMapViewProps) {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-[28px] border border-black/[0.06] bg-white" style={{ height: 560 }}>
+    <div className="relative overflow-hidden rounded-[28px] border border-black/[0.06] bg-white" style={{ height: 'min(560px, 70dvh)' }}>
       <Map
         defaultCenter={center}
         defaultZoom={mappable.length > 1 ? 12 : mappable.length === 1 ? 15 : 5}
@@ -185,7 +185,7 @@ export function PGMapView({ listings }: PGMapViewProps) {
 
       {/* Counter badge */}
       {mappable.length > 0 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-slate-100 bg-white px-4 py-1.5 text-xs font-semibold text-slate-600 shadow-lg">
+        <div className="absolute bottom-4 left-1/2 whitespace-nowrap -translate-x-1/2 rounded-full border border-slate-100 bg-white px-4 py-1.5 text-xs font-semibold text-slate-600 shadow-lg">
           {mappable.length} of {listings.length} place{listings.length !== 1 ? 's' : ''} on map
         </div>
       )}

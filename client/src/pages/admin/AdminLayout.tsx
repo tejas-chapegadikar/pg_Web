@@ -72,7 +72,7 @@ function Brand() {
     <span className="flex items-center gap-2">
       <img src={logo} alt="" className="h-7 w-auto" />
       <span className="text-[17px] font-medium tracking-tight text-[#0046FF]">anieghar</span>
-      <span className="rounded bg-ink px-1.5 py-px text-[10.5px] font-semibold uppercase tracking-wide text-white">Admin</span>
+      <span className="rounded bg-ink px-1.5 py-px text-[12px] font-semibold uppercase tracking-wide text-white">Admin</span>
     </span>
   );
 }
@@ -94,13 +94,13 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full w-full flex-col">
-      <div className="px-5 pb-4 pt-5">
+      <div className="px-5 pb-4 pt-5 max-lg:pt-[19px]">
         <Brand />
         {mode && (
           <NavLink
             to={`${ADMIN}/settings`}
             onClick={onNavigate}
-            className="mt-4 flex items-center gap-2 rounded-lg border border-black/[0.07] px-2.5 py-2 text-[12.5px] transition-colors hover:bg-black/[0.03]"
+            className="mt-4 flex items-center gap-2 rounded-lg border border-black/[0.07] px-2.5 py-2 max-lg:min-h-11 text-[12.5px] transition-colors hover:bg-black/[0.03]"
             title="Change in Settings"
           >
             <span className={cn('h-2 w-2 shrink-0 rounded-full', mode.dot)} />
@@ -119,7 +119,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                'flex h-9 items-center gap-3 rounded-lg px-2.5 text-[13.5px] transition-colors',
+                'flex h-9 max-lg:h-11 items-center gap-3 rounded-lg px-2.5 text-[13.5px] transition-colors',
                 isActive ? 'bg-ink font-medium text-white' : 'text-ink/70 hover:bg-black/[0.04] hover:text-ink'
               )
             }

@@ -386,9 +386,11 @@ export function NewPGPage() {
                     type="button"
                     onClick={() => goToStep(i)}
                     disabled={i > maxVisited || isSubmitting}
+                    // Phones: the steps scroll sideways, so bring the current one into view
+                    ref={i === step ? keepInView : undefined}
                     aria-current={i === step ? 'step' : undefined}
                     className={cn(
-                      'flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3.5 text-[13px] font-medium transition-colors lg:w-full lg:py-2',
+                      'flex items-center gap-2 rounded-full py-1.5 max-lg:min-h-11 pl-2 lg:pl-1.5 pr-3.5 text-[13px] font-medium transition-colors lg:w-full lg:py-2',
                       i === step ? 'bg-ink text-white' : i <= maxVisited ? 'bg-surface hover:bg-[#ebebee]' : 'text-muted'
                     )}
                   >
@@ -645,7 +647,7 @@ export function NewPGPage() {
                               aria-checked={available}
                               id="pg-flat-available"
                               onClick={() => field.onChange(available ? 0 : 1)}
-                              className={cn('relative h-6 w-11 shrink-0 rounded-full transition-colors', available ? 'bg-ink' : 'bg-black/15')}
+                              className={cn('tap h-6 w-11 shrink-0 rounded-full transition-colors', available ? 'bg-ink' : 'bg-black/15')}
                             >
                               <span className={cn('absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform', available ? 'translate-x-[22px]' : 'translate-x-0.5')} />
                             </button>
@@ -782,6 +784,13 @@ export function NewPGPage() {
       </div>
     </>
   );
+}
+
+function keepInView(button: HTMLButtonElement | null) {
+  const list = button?.closest('ol');
+  if (!button || !list) return;
+  const offset = button.getBoundingClientRect().left - list.getBoundingClientRect().left;
+  list.scrollLeft += offset - (list.clientWidth - button.offsetWidth) / 2;
 }
 
 function ChipGroup({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {

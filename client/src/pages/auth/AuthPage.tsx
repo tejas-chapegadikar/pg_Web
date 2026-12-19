@@ -90,7 +90,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
         to="/welcome"
         state={location.state}
         viewTransition
-        className="group absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-medium text-muted transition-colors hover:bg-white hover:text-ink sm:left-6 sm:top-6"
+        className="group absolute left-4 top-4 max-lg:left-1 max-lg:top-2 inline-flex items-center gap-1.5 rounded-full px-3 py-2 max-lg:py-3 text-[13px] font-medium text-muted transition-colors hover:bg-white hover:text-ink sm:left-6 sm:top-6"
       >
         <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" /> Back
       </Link>
@@ -134,7 +134,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
               state={location.state}
               replace
               className={cn(
-                'rounded-xl py-2.5 text-center text-sm font-medium transition-all duration-200',
+                'rounded-xl py-2.5 max-lg:py-3 text-center text-sm font-medium transition-all duration-200',
                 mode === m ? 'bg-white text-ink shadow-[0_4px_14px_-6px_rgba(17,17,17,0.25)]' : 'text-muted hover:text-ink'
               )}
             >
@@ -193,7 +193,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
                   to={isLogin ? '/register' : '/login'}
                   state={location.state}
                   replace
-                  className="font-semibold text-ink underline-offset-4 hover:underline"
+                  className="tap whitespace-nowrap font-semibold text-ink underline-offset-4 hover:underline"
                 >
                   {isLogin ? 'Sign up' : 'Sign in'}
                 </Link>
@@ -204,7 +204,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
           {TRUST.map(({ icon: Icon, label }) => (
             <div key={label} className="group flex flex-col items-center gap-1.5 text-center">
               <Icon className="h-4 w-4 text-ink transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110" />
-              <span className="text-[11.5px] leading-tight text-muted">{label}</span>
+              <span className="text-xs leading-tight text-muted">{label}</span>
             </div>
           ))}
         </div>

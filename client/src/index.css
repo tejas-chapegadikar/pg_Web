@@ -23,6 +23,23 @@
   --breakpoint-3xl: 120rem;
 }
 
+/* Grows the tappable area of a small control to 44px without changing how it looks.
+   Don't use on elements that clip their content (truncate, overflow-hidden). */
+@utility tap {
+  position: relative;
+  @media (max-width: 1023.98px), (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
 /* Tighter layout so single-screen pages (auth) fit without scrolling */
 @custom-variant compact {
   @media (max-width: 1023px), (max-height: 820px) {
@@ -80,6 +97,7 @@
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word; /* long links or words in listings and messages wrap instead of widening the page */
   }
 
   html {
@@ -99,6 +117,15 @@
 
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* iPhones zoom the page in when a field's text is under 16px. Outside any layer so it beats the text-sm utilities. */
+@media (max-width: 1023.98px), (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
 
@@ -310,6 +337,16 @@
   box-shadow: 0 6px 14px -4px rgba(17, 17, 17, 0.3);
   cursor: grab;
   pointer-events: auto;
+}
+@media (max-width: 1023.98px) {
+  .range-dual::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+  .range-dual::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+  }
 }
 .range-dual:focus-visible::-webkit-slider-thumb {
   outline: 2px solid #111;

@@ -70,7 +70,7 @@ export function ListingCard({ pg, onToggleSave, saved = false }: ListingCardProp
               setPopKey((k) => k + 1);
               onToggleSave();
             }}
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 backdrop-blur-md transition-transform hover:scale-110 active:scale-90"
+            className="absolute right-3 top-3 flex h-9 w-9 max-lg:h-11 max-lg:w-11 items-center justify-center rounded-full bg-white/90 backdrop-blur-md transition-transform hover:scale-110 active:scale-90"
           >
             <Heart
               key={popKey}
