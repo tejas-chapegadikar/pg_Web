@@ -2,7 +2,6 @@ const request = require('supertest');
 const app = require('../app');
 const User = require('../models/User');
 const PGListing = require('../models/PGListing');
-const WaitlistEntry = require('../models/WaitlistEntry');
 const ActivityLog = require('../models/ActivityLog');
 const PlatformSetting = require('../models/PlatformSetting');
 const { registerUser } = require('./auth.helper');
@@ -44,7 +43,7 @@ describe('Admin panel', () => {
   afterAll(async () => {
     delete process.env.FOUNDER_EMAILS;
     delete process.env.COFOUNDER_EMAILS;
-    await Promise.all([User.deleteMany({}), PGListing.deleteMany({}), WaitlistEntry.deleteMany({}), ActivityLog.collection.deleteMany({}), PlatformSetting.deleteMany({})]);
+    await Promise.all([User.deleteMany({}), PGListing.deleteMany({}), ActivityLog.collection.deleteMany({}), PlatformSetting.deleteMany({})]);
   });
 
   it('lets the founder and co-founder in, with the right role', async () => {
@@ -56,7 +55,7 @@ describe('Admin panel', () => {
   });
 
   it('keeps students, brokers and visitors out of every admin API', async () => {
-    for (const path of ['/api/admin/me', '/api/admin/overview', '/api/admin/waitlist', '/api/admin/users', '/api/admin/logs']) {
+    for (const path of ['/api/admin/me', '/api/admin/overview', '/api/admin/users', '/api/admin/logs']) {
       expect((await request(app).get(path)).statusCode).toBe(401);
       expect((await request(app).get(path).set(auth(student.token))).statusCode).toBe(403);
       expect((await request(app).get(path).set(auth(broker.token))).statusCode).toBe(403);
@@ -117,7 +116,7 @@ describe('Admin panel', () => {
   });
 
   it('lets only the founder change the site mode, and logs it', async () => {
-    const c = await request(app).patch('/api/admin/settings').set(auth(cofounder.token)).send({ mode: 'public' });
+    const c = await request(app).patch('/api/admin/settings').set(auth(cofounder.token)).send({ mode: 'maintenance' });
     expect(c.statusCode).toBe(403);
     // The co-founder can still change content
     const msg = await request(app).patch('/api/admin/settings').set(auth(cofounder.token)).send({ announcement: 'Hello Jorhat' });
@@ -129,7 +128,21 @@ describe('Admin panel', () => {
     // The admin panel still works in maintenance mode
     expect((await request(app).get('/api/admin/overview').set(auth(cofounder.token))).statusCode).toBe(200);
     expect(await ActivityLog.exists({ action: 'settings.mode' })).toBeTruthy();
-    await request(app).patch('/api/admin/settings').set(auth(founder.token)).send({ mode: 'waitlist' });
+    await request(app).patch('/api/admin/settings').set(auth(founder.token)).send({ mode: 'public' });
+  });
+
+  it('opens the site when the saved mode is the old waitlist one', async () => {
+    await PlatformSetting.collection.updateOne({ key: 'platform' }, { $set: { mode: 'waitlist' } });
+    expect((await request(app).get('/api/platform')).body.data.mode).toBe('public');
+    // Other settings can still be saved, by the co-founder too
+    const res = await request(app).patch('/api/admin/settings').set(auth(cofounder.token)).send({ announcement: 'We are open' });
+    expect(res.statusCode).toBe(200);
+    expect((await PlatformSetting.collection.findOne({ key: 'platform' })).mode).toBe('public');
+  });
+
+  it('has no waitlist API any more', async () => {
+    expect((await request(app).get('/api/waitlist/count')).statusCode).toBe(404);
+    expect((await request(app).get('/api/admin/waitlist').set(auth(founder.token))).statusCode).toBe(404);
   });
 
   it('suspends and reactivates a user', async () => {
@@ -157,35 +170,13 @@ describe('Admin panel', () => {
     expect((await request(app).get('/api/admin/me').set(auth(student.token))).statusCode).toBe(403);
   });
 
-  it('shows the waitlist, updates status and notes, and exports CSV', async () => {
-    await request(app).post('/api/waitlist').send({ email: 'wait1@admin.test' });
-    await request(app).post('/api/waitlist').send({ email: '=cmd@admin.test' });
-    const list = await request(app).get('/api/admin/waitlist').set(auth(cofounder.token));
-    expect(list.body.data.items.length).toBe(2);
-    const entry = list.body.data.items.find((e) => e.email === 'wait1@admin.test');
-    expect(entry.status).toBe('new');
-
-    await request(app).patch(`/api/admin/waitlist/${entry._id}`).set(auth(cofounder.token)).send({ status: 'contacted', college: 'JEC' });
-    await request(app).post(`/api/admin/waitlist/${entry._id}/notes`).set(auth(cofounder.token)).send({ text: 'Called, wants a single room' });
-    const detail = await request(app).get(`/api/admin/waitlist/${entry._id}`).set(auth(founder.token));
-    expect(detail.body.data.entry).toMatchObject({ status: 'contacted', college: 'JEC' });
-    expect(detail.body.data.entry.notes[0].text).toBe('Called, wants a single room');
-
-    const csv = await request(app).get('/api/admin/waitlist/export').set(auth(founder.token));
-    expect(csv.headers['content-type']).toMatch(/text\/csv/);
-    expect(csv.text).toContain('wait1@admin.test');
-    expect(csv.text).toContain("'=cmd@admin.test"); // can't run as a spreadsheet formula
-    expect((await request(app).get('/api/admin/waitlist/export').set(auth(student.token))).statusCode).toBe(403);
-  });
-
   it('gives real numbers on the overview', async () => {
     const res = await request(app).get('/api/admin/overview').set(auth(founder.token));
     expect(res.statusCode).toBe(200);
     const { stats, charts } = res.body.data;
     expect(stats.totalListings).toBe(await PGListing.countDocuments({ isDeleted: { $ne: true } }));
-    expect(stats.waitlistTotal).toBe(await WaitlistEntry.countDocuments());
     expect(stats.students).toBe(await User.countDocuments({ role: 'student' }));
-    expect(charts.waitlistTrend).toHaveLength(30);
+    expect(charts.listingTrend).toHaveLength(30);
   });
 
   it('does not allow editing the activity log', async () => {

@@ -16,7 +16,6 @@ router.get(
       data: {
         mode: s.mode,
         announcement: s.announcement,
-        waitlistMessage: s.waitlistMessage,
         maintenanceMessage: s.maintenanceMessage,
         propertyTypes: s.propertyTypes,
         cities: s.cities,

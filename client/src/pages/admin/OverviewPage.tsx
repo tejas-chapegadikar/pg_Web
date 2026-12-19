@@ -41,7 +41,7 @@ export function OverviewPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         <StatCard label="Total listings" value={s?.totalListings} loading={isPending} />
         <StatCard label="Active PGs" value={s?.activePG} loading={isPending} />
         <StatCard label="Active flats" value={s?.activeFlat} loading={isPending} />
@@ -51,18 +51,12 @@ export function OverviewPage() {
           loading={isPending}
           hint={s?.pending ? <Link to={`${ADMIN}/properties?status=pending`} className="underline-offset-2 hover:underline">Review now</Link> : 'Nothing waiting'}
         />
-        <StatCard label="Waitlist" value={s?.waitlistTotal} loading={isPending} hint={s && `+${s.waitlistNewWeek} this week`} />
-        <StatCard label="Not yet contacted" value={s?.waitlistUncontacted} loading={isPending} hint="Waitlist status: New" />
         <StatCard label="Students" value={s?.students} loading={isPending} hint="Registered accounts" />
         <StatCard label="Brokers" value={s?.brokers} loading={isPending} hint="Registered accounts" />
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader title="Waitlist sign-ups" description="Last 30 days" />
-          <div className="px-4 pb-3 pt-4">{data ? <TrendChart data={data.charts.waitlistTrend} label="Waitlist sign-ups" /> : <div className="skeleton h-[180px] rounded-lg" />}</div>
-        </Card>
-        <Card>
+        <Card className="lg:col-span-2">
           <CardHeader title="New listings" description="Last 30 days" />
           <div className="px-4 pb-3 pt-4">{data ? <TrendChart data={data.charts.listingTrend} label="New listings" /> : <div className="skeleton h-[180px] rounded-lg" />}</div>
         </Card>

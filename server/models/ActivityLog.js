@@ -11,7 +11,7 @@ const activityLogSchema = new mongoose.Schema(
     adminEmail: String,
     adminRole: String,
     action: { type: String, required: true }, // e.g. 'property.update'
-    targetType: { type: String }, // 'property' | 'user' | 'waitlist' | 'settings'
+    targetType: { type: String }, // 'property' | 'user' | 'settings'
     targetId: { type: String },
     summary: { type: String }, // a human-readable line, e.g. the listing title
     before: { type: mongoose.Schema.Types.Mixed },

@@ -16,7 +16,6 @@ const inquiryRoutes = require('./routes/inquiry.routes');
 const savesRoutes = require('./routes/saves.routes');
 const dashboardRoutes = require('./routes/dashboard.routes');
 const reviewRoutes = require('./routes/review.routes');
-const waitlistRoutes = require('./routes/waitlist.routes');
 const adminRoutes = require('./routes/admin.routes');
 const platformRoutes = require('./routes/platform.routes');
 
@@ -89,7 +88,6 @@ app.use('/api/inquiries', inquiryRoutes);
 app.use('/api/saves', savesRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/reviews', reviewRoutes);
-app.use('/api/waitlist', waitlistRoutes);
 app.use('/api/platform', platformRoutes);
 app.use('/api/admin', adminRoutes);
 

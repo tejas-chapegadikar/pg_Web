@@ -12,7 +12,6 @@ import {
 import { fmtDateTime, titleCase } from './format';
 
 const MODES: { value: PlatformMode; title: string; points: string[] }[] = [
-  { value: 'waitlist', title: 'Waitlist', points: ['Visitors see the waitlist page only', 'Sign-in and listings stay closed'] },
   { value: 'public', title: 'Public', points: ['Everyone can browse listings', 'Sign-up, sign-in and onboarding work as normal'] },
   { value: 'maintenance', title: 'Maintenance', points: ['Visitors see a “back soon” page', 'Use while fixing something'] },
 ];
@@ -60,7 +59,7 @@ export function SettingsPage() {
       <div className="space-y-4">
         <ModeCard s={s} isFounder={isFounder} save={save} />
         {/* Starts again from the saved text whenever it changes */}
-        <ContentCard key={`${s.announcement}|${s.waitlistMessage}|${s.maintenanceMessage}`} s={s} save={save} />
+        <ContentCard key={`${s.announcement}|${s.maintenanceMessage}`} s={s} save={save} />
         <div className="grid gap-4 lg:grid-cols-2">
           <CitiesCard s={s} save={save} />
           <ListingsCard s={s} isFounder={isFounder} save={save} />
@@ -85,7 +84,7 @@ function ModeCard({ s, isFounder, save }: { s: PlatformSettings; isFounder: bool
   return (
     <Card>
       <CardHeader title="Site access" description="Takes effect right away. The admin panel keeps working in every mode." action={!isFounder && <FounderOnly />} />
-      <div className="grid gap-3 p-5 md:grid-cols-3" role="radiogroup" aria-label="Site access">
+      <div className="grid gap-3 p-5 md:grid-cols-2" role="radiogroup" aria-label="Site access">
         {MODES.map((m) => {
           const on = s.mode === m.value;
           return (
@@ -131,9 +130,7 @@ function ModeCard({ s, isFounder, save }: { s: PlatformSettings; isFounder: bool
         body={
           next === 'public'
             ? 'Anyone can open anieghar, sign up and browse listings. Check that the listings are ready.'
-            : next === 'maintenance'
-              ? 'Every visitor sees the “back soon” page until you switch back. You and the co-founder can still use this panel.'
-              : 'Visitors only see the waitlist page. Signed-in students and brokers lose access to the app until you open it again.'
+            : 'Every visitor sees the “back soon” page until you switch back. You and the co-founder can still use this panel.'
         }
       />
     </Card>
@@ -141,8 +138,8 @@ function ModeCard({ s, isFounder, save }: { s: PlatformSettings; isFounder: bool
 }
 
 function ContentCard({ s, save }: { s: PlatformSettings; save: Save }) {
-  const [form, setForm] = useState({ announcement: s.announcement, waitlistMessage: s.waitlistMessage, maintenanceMessage: s.maintenanceMessage });
-  const dirty = form.announcement !== s.announcement || form.waitlistMessage !== s.waitlistMessage || form.maintenanceMessage !== s.maintenanceMessage;
+  const [form, setForm] = useState({ announcement: s.announcement, maintenanceMessage: s.maintenanceMessage });
+  const dirty = form.announcement !== s.announcement || form.maintenanceMessage !== s.maintenanceMessage;
   return (
     <Card>
       <CardHeader title="Messages" description="Leave a box empty to use the built-in text." />
@@ -153,18 +150,15 @@ function ContentCard({ s, save }: { s: PlatformSettings; save: Save }) {
           save.mutate(form);
         }}
       >
-        <Field label="Announcement" htmlFor="set-announcement" hint={`Shown at the top of the landing page. ${form.announcement.length}/200`}>
+        <Field label="Announcement" htmlFor="set-announcement" hint={`Shown on the welcome page. ${form.announcement.length}/200`}>
           <Input id="set-announcement" maxLength={200} value={form.announcement} onChange={(e) => setForm({ ...form, announcement: e.target.value })} placeholder="e.g. Now live near Jorhat Engineering College" />
-        </Field>
-        <Field label="Waitlist message" htmlFor="set-waitlist" hint={`Under the big number. Built-in: “students are already on the waitlist”. ${form.waitlistMessage.length}/200`}>
-          <Input id="set-waitlist" maxLength={200} value={form.waitlistMessage} onChange={(e) => setForm({ ...form, waitlistMessage: e.target.value })} />
         </Field>
         <Field label="Maintenance message" htmlFor="set-maintenance" hint={`${form.maintenanceMessage.length}/300`}>
           <Textarea id="set-maintenance" maxLength={300} rows={2} value={form.maintenanceMessage} onChange={(e) => setForm({ ...form, maintenanceMessage: e.target.value })} />
         </Field>
         <div className="flex justify-end gap-2">
           {dirty && (
-            <Button variant="ghost" onClick={() => setForm({ announcement: s.announcement, waitlistMessage: s.waitlistMessage, maintenanceMessage: s.maintenanceMessage })}>
+            <Button variant="ghost" onClick={() => setForm({ announcement: s.announcement, maintenanceMessage: s.maintenanceMessage })}>
               Undo changes
             </Button>
           )}

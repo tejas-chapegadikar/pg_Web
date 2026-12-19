@@ -13,7 +13,7 @@ import { GoogleMapsProvider } from '@/components/maps/GoogleMapsProvider';
 
 // Pages
 import { AuthPage } from '@/pages/auth/AuthPage';
-import { WaitlistPage } from '@/pages/waitlist/WaitlistPage';
+import { WelcomePage } from '@/pages/auth/WelcomePage';
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage';
 import { PGListPage } from '@/pages/pg/PGListPage';
 import { PGDetailsPage } from '@/pages/pg/PGDetailsPage';
@@ -83,18 +83,7 @@ function App() {
 function Site() {
   const { data, isPending } = useQuery({ queryKey: ['platform'], queryFn: platformApi.get, staleTime: 30_000, retry: 2 });
   if (isPending) return null;
-  // If the server can't be reached, stay on the waitlist: never open the app by accident
-  const mode = data?.mode ?? 'waitlist';
-
-  if (mode === 'maintenance') return <Maintenance message={data?.maintenanceMessage} />;
-  if (mode === 'waitlist') {
-    return (
-      <Routes>
-        <Route path="/" element={<WaitlistPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    );
-  }
+  if (data?.mode === 'maintenance') return <Maintenance message={data.maintenanceMessage} />;
   return <PublicSite />;
 }
 
@@ -102,8 +91,8 @@ function PublicSite() {
   return (
     <GoogleMapsProvider>
         <Routes>
-          {/* Front page for visitors who aren't signed in: join the waitlist or log in */}
-          <Route path="/welcome" element={<WaitlistPage showLogin />} />
+          {/* Front page for visitors who aren't signed in; login is one tap away */}
+          <Route path="/welcome" element={<WelcomePage />} />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/register" element={<AuthPage mode="register" />} />
           {/* Phone OTP now lives on the login page */}

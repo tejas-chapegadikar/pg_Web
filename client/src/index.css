@@ -1,14 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Coming+Soon&display=swap');
 
 @import "tailwindcss";
 
 /* New design language (monochrome, soft-gray surfaces) — adopted page by page, starting with auth */
 @theme {
   --font-display: 'General Sans', system-ui, sans-serif;
-  /* Handwritten headline on the waitlist page */
-  --font-hand: 'Coming Soon', cursive;
   --color-ink: #111111;
   --color-surface: #f4f4f6;
   --color-backdrop: #eceef2;
@@ -203,54 +200,6 @@
   from { opacity: 0; transform: translateY(32px) scale(0.98); }
 }
 
-/* Gentle "scroll down" hint on the waitlist page */
-@keyframes nudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
-}
-.animate-nudge { animation: nudge 1.8s ease-in-out infinite; }
-
-/* Waitlist thank-you: the card springs in, the tick draws itself, rings ripple out */
-@keyframes thanks-in {
-  0% { opacity: 0; transform: translateY(28px) scale(0.86); }
-  60% { opacity: 1; transform: translateY(-4px) scale(1.02); }
-  100% { opacity: 1; transform: none; }
-}
-.thanks-card { animation: thanks-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-@keyframes badge-in {
-  0% { transform: scale(0) rotate(-30deg); }
-  65% { transform: scale(1.15) rotate(6deg); }
-  100% { transform: scale(1) rotate(0); }
-}
-.thanks-badge { animation: badge-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both; }
-
-@keyframes tick-draw { to { stroke-dashoffset: 0; } }
-.thanks-tick {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: tick-draw 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.65s forwards;
-}
-
-@keyframes ripple {
-  from { transform: scale(1); opacity: 0.45; }
-  to { transform: scale(2.4); opacity: 0; }
-}
-.thanks-ripple { animation: ripple 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s 2 both; }
-.thanks-ripple-late { animation-delay: 0.85s; }
-
-@keyframes shine {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
-}
-.thanks-shine {
-  background: linear-gradient(100deg, #111 40%, #0046ff 50%, #111 60%) 0 0 / 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 2.4s ease-in-out 0.9s both;
-}
-
 /* Admin panel side panels */
 @keyframes slide-from-right {
   from { transform: translateX(24px); opacity: 0; }
@@ -266,19 +215,8 @@
 @media (prefers-reduced-motion: reduce) {
   .admin-drawer,
   .admin-drawer-left,
-  .animate-nudge,
-  .animate-fade-in,
-  .thanks-card,
-  .thanks-badge,
-  .thanks-ripple,
-  .thanks-shine {
+  .animate-fade-in {
     animation: none;
-  }
-  .thanks-ripple { opacity: 0; }
-  .thanks-shine { color: inherit; background: none; }
-  .thanks-tick {
-    animation: none;
-    stroke-dashoffset: 0;
   }
   .stagger > *:not([aria-hidden]),
   .animate-drift,

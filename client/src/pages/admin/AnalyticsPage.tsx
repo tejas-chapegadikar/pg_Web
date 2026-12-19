@@ -5,7 +5,6 @@ import { adminApi, type DayCount } from '@/api/admin';
 import { formatRent } from '@/components/listing/meta';
 import { cn } from '@/lib/utils';
 import { BarList, SplitBar, TrendChart } from './charts';
-import { waitlistStatusMeta } from './labels';
 import {
   Card, CardHeader, PageHeader, StatCard,
 } from './ui';
@@ -45,17 +44,11 @@ export function AnalyticsPage() {
       />
 
       <div className={cn('space-y-4 transition-opacity', isFetching && !isPending && 'opacity-70')}>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <StatCard label="Waitlist sign-ups" value={t?.waitlist} loading={isPending} hint={`Last ${days === 365 ? 'year' : `${days} days`}`} />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <StatCard label="New listings" value={t?.listings} loading={isPending} hint={`Last ${days === 365 ? 'year' : `${days} days`}`} />
           <StatCard label="New accounts" value={t?.users} loading={isPending} hint={`Last ${days === 365 ? 'year' : `${days} days`}`} />
           <StatCard label="Visit requests" value={t?.inquiries} loading={isPending} hint={`Last ${days === 365 ? 'year' : `${days} days`}`} />
         </div>
-
-        <Card>
-          <CardHeader title="Waitlist sign-ups" description="Per day" />
-          <div className="px-4 pb-3 pt-4">{chart(data?.waitlistTrend, 'Waitlist sign-ups')}</div>
-        </Card>
 
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
@@ -65,30 +58,6 @@ export function AnalyticsPage() {
           <Card>
             <CardHeader title="Accounts created" description="Per day" />
             <div className="px-4 pb-3 pt-4">{chart(data?.userTrend, 'Accounts created')}</div>
-          </Card>
-        </div>
-
-        <div className="grid gap-4 lg:grid-cols-3">
-          <Card>
-            <CardHeader title="Waitlist by city" description="Where the team filled it in" />
-            <div className="p-5">{data && <BarList data={data.waitlistByCity} />}</div>
-          </Card>
-          <Card>
-            <CardHeader title="Waitlist by college" />
-            <div className="p-5">{data && <BarList data={data.waitlistByCollege} />}</div>
-          </Card>
-          <Card>
-            <CardHeader title="Waitlist follow-up" />
-            <div className="p-5">
-              {data && (
-                <SplitBar
-                  data={['new', 'contacted', 'interested', 'converted'].map((s) => ({
-                    label: waitlistStatusMeta(s).label,
-                    count: data.waitlistByStatus.filter((r) => (s === 'new' ? r.label === 'new' || r.label === 'Not given' : r.label === s)).reduce((a, r) => a + r.count, 0),
-                  }))}
-                />
-              )}
-            </div>
           </Card>
         </div>
 
